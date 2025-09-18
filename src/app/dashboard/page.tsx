@@ -61,6 +61,13 @@ export default function Dashboard() {
 
   const menuItems = [
     { 
+      id: 'home', 
+      label: 'Início', 
+      description: 'Página principal',
+      icon: <Home className="h-5 w-5" />,
+      hasIndicator: false
+    },
+    { 
       id: 'my-diet', 
       label: 'Minha Dieta', 
       description: 'Visualize sua dieta',
@@ -203,11 +210,11 @@ export default function Dashboard() {
       </header>
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-80 bg-gradient-to-b from-purple-600 to-purple-800 shadow-xl transform transition-transform duration-300 ease-in-out ${
+      <div className={`fixed inset-y-0 left-0 z-50 w-80 bg-gradient-to-b from-green-600 to-emerald-800 shadow-xl transform transition-transform duration-300 ease-in-out ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
         {/* Header da Sidebar */}
-        <div className="flex items-center justify-between p-6 border-b border-purple-500/30">
+        <div className="flex items-center justify-between p-6 border-b border-green-500/30">
           <div className="flex items-center space-x-2">
             <Utensils className="h-6 w-6 text-white" />
             <h2 className="text-lg font-semibold text-white">Dieta Fácil</h2>
@@ -216,21 +223,21 @@ export default function Dashboard() {
             variant="ghost"
             size="sm"
             onClick={() => setSidebarOpen(false)}
-            className="hover:bg-purple-500/30 text-white"
+            className="hover:bg-green-500/30 text-white"
           >
             <X className="h-5 w-5" />
           </Button>
         </div>
 
         {/* User Info */}
-        <div className="p-6 text-center border-b border-purple-500/30">
-          <div className="bg-purple-500 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+        <div className="p-6 text-center border-b border-green-500/30">
+          <div className="bg-green-500 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
             <User className="h-8 w-8 text-white" />
           </div>
           <h3 className="text-white font-semibold text-lg mb-1">
             Olá, {user.name}!
           </h3>
-          <p className="text-purple-200 text-sm mb-3">{user.email}</p>
+          <p className="text-green-200 text-sm mb-3">{user.email}</p>
           {getStatusBadge()}
         </div>
 
@@ -241,10 +248,10 @@ export default function Dashboard() {
               <li key={item.id}>
                 <Button
                   variant="ghost"
-                  className={`w-full justify-start p-4 h-auto text-left hover:bg-purple-500/30 ${
+                  className={`w-full justify-start p-4 h-auto text-left hover:bg-green-500/30 ${
                     currentPage === item.id 
-                      ? 'bg-purple-500/40 text-white' 
-                      : 'text-purple-100 hover:text-white'
+                      ? 'bg-green-500/40 text-white' 
+                      : 'text-green-100 hover:text-white'
                   }`}
                   onClick={() => {
                     setCurrentPage(item.id);
@@ -260,7 +267,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     {item.hasIndicator && (
-                      <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                      <div className="w-2 h-2 bg-yellow-400 rounded-full"></div>
                     )}
                   </div>
                 </Button>
@@ -273,17 +280,16 @@ export default function Dashboard() {
         <div className="p-4 space-y-2">
           <Button
             variant="ghost"
-            className="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-3"
+            className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-3"
           >
             <MessageCircle className="h-4 w-4 mr-2" />
-            Suporte WhatsApp
-            <span className="ml-auto text-xs">Suporte disponível</span>
+            Suporte no WhatsApp
           </Button>
           
           <Button
             variant="ghost"
             onClick={handleLogout}
-            className="w-full text-purple-200 hover:text-white hover:bg-purple-500/30 py-3"
+            className="w-full text-green-200 hover:text-white hover:bg-green-500/30 py-3"
           >
             <LogOut className="h-4 w-4 mr-2" />
             Sair
