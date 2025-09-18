@@ -1,6 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Configurações para melhor compatibilidade de deploy
+  // Otimização para builds em contêineres (como na Vercel)
+  output: 'standalone',
+
+  // Otimizações de build
+  swcMinify: true,
+  compress: true,
+
+  // Configurações para evitar erros comuns de build
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -10,16 +17,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  
-  // Otimizações básicas
-  swcMinify: true,
-  
-  // Configurações experimentais
-  experimental: {
-    serverComponentsExternalPackages: [],
-  },
-  
-  // Webpack config básico
+
+  // Webpack config para compatibilidade
   webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
@@ -30,25 +29,6 @@ const nextConfig = {
       };
     }
     return config;
-  },
-  
-  // Headers de segurança
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-        ],
-      },
-    ];
   },
 };
 
