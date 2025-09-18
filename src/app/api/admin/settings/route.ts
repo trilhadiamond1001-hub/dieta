@@ -8,11 +8,11 @@ export async function GET(request: NextRequest) {
 
     const settings = await prisma.settings.findMany()
     
-    // Converter para objeto chave-valor
-    const settingsObj = settings.reduce((acc, setting) => {
+    // Converter para objeto chave-valor com tipagem correta
+    const settingsObj = settings.reduce((acc: Record<string, any>, setting: any) => {
       acc[setting.key] = setting.value
       return acc
-    }, {} as Record<string, any>)
+    }, {})
 
     return NextResponse.json({ settings: settingsObj })
 
