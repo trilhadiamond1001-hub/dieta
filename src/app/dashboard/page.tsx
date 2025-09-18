@@ -14,7 +14,7 @@ import { DietConstructorFlow } from "@/components/diet-constructor-flow";
 export default function Dashboard() {
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState('dashboard');
   const [user, setUser] = useState<any>(null);
   const [showConstructorFlow, setShowConstructorFlow] = useState(false);
 
@@ -63,7 +63,7 @@ export default function Dashboard() {
     { 
       id: 'home', 
       label: 'Início', 
-      description: 'Página principal',
+      description: 'Construtor de dieta',
       icon: <Home className="h-5 w-5" />,
       hasIndicator: false
     },
@@ -254,7 +254,12 @@ export default function Dashboard() {
                       : 'text-green-100 hover:text-white'
                   }`}
                   onClick={() => {
-                    setCurrentPage(item.id);
+                    if (item.id === 'home') {
+                      // Início = Construtor de Dieta
+                      setShowConstructorFlow(true);
+                    } else {
+                      setCurrentPage(item.id);
+                    }
                     setSidebarOpen(false);
                   }}
                 >
@@ -307,7 +312,7 @@ export default function Dashboard() {
 
       {/* Main Content */}
       <main className="p-4">
-        {currentPage === 'home' && (
+        {currentPage === 'dashboard' && (
           <div className="max-w-4xl mx-auto">
             <div className="mb-8">
               <h1 className="text-3xl font-bold text-gray-800 mb-2">
