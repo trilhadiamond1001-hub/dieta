@@ -1,0 +1,94 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { AdminLayout } from "@/components/admin/AdminLayout";
+import { AdminDashboard } from "@/components/admin/AdminDashboard";
+import { AdminUsers } from "@/components/admin/AdminUsers";
+import { AdminPlans } from "@/components/admin/AdminPlans";
+import { AdminSettings } from "@/components/admin/AdminSettings";
+import { AdminUserDetail } from "@/components/admin/AdminUserDetail";
+
+export default function AdminPanelPage() {
+  const router = useRouter();
+  const [currentPage, setCurrentPage] = useState('dashboard');
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Verificar se é admin
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      try {
+        const user = JSON.parse(userData);
+        if (user.role === 'admin' && user.isLoggedIn) {
+          setIsAuthenticated(true);
+        } else {
+          router.push('/auth');
+        }
+      } catch {
+        router.push('/auth');
+      }
+    } else {
+      router.push('/auth');
+    }
+    setIsLoading(false);
+  }, [router]);
+
+  const handleUserSelect = (userId: string) => {
+    setSelectedUserId(userId);
+    setCurrentPage('user-detail');
+  };
+
+  const handleBackToUsers = () => {
+    setSelectedUserId(null);
+    setCurrentPage('users');
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Carregando painel administrativo...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  const renderContent = () => {
+    switch (currentPage) {
+      case 'dashboard':
+        return <AdminDashboard onNavigate={setCurrentPage} />;
+      case 'users':
+        return <AdminUsers onUserSelect={handleUserSelect} />;
+      case 'user-detail':
+        return selectedUserId ? (
+          <AdminUserDetail 
+            userId={selectedUserId} 
+            onBack={handleBackToUsers}
+          />
+        ) : null;
+      case 'plans':
+        return <AdminPlans />;
+      case 'settings':
+        return <AdminSettings />;
+      default:
+        return <AdminDashboard onNavigate={setCurrentPage} />;
+    }
+  };
+
+  return (
+    <AdminLayout 
+      currentPage={currentPage} 
+      onNavigate={setCurrentPage}
+    >
+      {renderContent()}
+    </AdminLayout>
+  );
+}

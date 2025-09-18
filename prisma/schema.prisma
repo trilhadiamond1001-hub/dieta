@@ -1,0 +1,128 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  password    String
+  role        Role     @default(USER)
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  // Relacionamentos
+  userPlan      UserPlan?
+  questionnaire Questionnaire?
+  diet          Diet?
+  auditLogs     AuditLog[] @relation("UserTarget")
+  adminActions  AuditLog[] @relation("AdminActor")
+
+  @@map("users")
+}
+
+model Plan {
+  id          String   @id @default(cuid())
+  name        String
+  price       Float
+  description String?
+  features    Json?    // Array de features/benefícios
+  checkoutUrl String?  @map("checkout_url")
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  userPlans UserPlan[]
+
+  @@map("plans")
+}
+
+model UserPlan {
+  id         String    @id @default(cuid())
+  userId     String    @unique @map("user_id")
+  planId     String    @map("plan_id")
+  planActive Boolean   @default(false) @map("plan_active")
+  startedAt  DateTime? @map("started_at")
+  endsAt     DateTime? @map("ends_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan @relation(fields: [planId], references: [id])
+
+  @@map("user_plans")
+}
+
+model Questionnaire {
+  id        String   @id @default(cuid())
+  userId    String   @unique @map("user_id")
+  answers   Json     // Todas as respostas do construtor
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relacionamentos
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("questionnaires")
+}
+
+model Diet {
+  id             String   @id @default(cuid())
+  userId         String   @unique @map("user_id")
+  dietHtml       String?  @map("diet_html") @db.Text
+  dietOnlineUrl  String?  @map("diet_online_url")
+  dietActive     Boolean  @default(false) @map("diet_active")
+  structureJson  Json?    @map("structure_json") // Estrutura por dias/refeições
+  totalsJson     Json?    @map("totals_json")    // Totais de calorias
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  updatedBy      String?  @map("updated_by") // ID do admin que fez a última alteração
+
+  // Relacionamentos
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("diets")
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  actorAdminId  String   @map("actor_admin_id")
+  userId        String?  @map("user_id") // Usuário alvo da ação (opcional)
+  action        String   // Tipo da ação (ex: "PROMOTE_ADMIN", "ACTIVATE_PLAN", etc.)
+  payload       Json?    // Dados da ação
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  // Relacionamentos
+  admin User  @relation("AdminActor", fields: [actorAdminId], references: [id])
+  user  User? @relation("UserTarget", fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model Settings {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  value      Json
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
