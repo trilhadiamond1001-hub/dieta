@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Utensils, Heart, Target, Clock, CheckCircle } from "lucide-react";
 import { PersonalInfoForm } from "@/components/personal-info-form";
 import { FoodSelection } from "@/components/food-selection";
-import { DietResult } from "@/components/diet-result";
+import { PlansPage } from "@/components/plans-page";
 
 export type UserData = {
   weight: number;
@@ -45,14 +45,14 @@ export default function Home() {
     "Almoço",
     "Lanche da Tarde", 
     "Janta",
-    "Sua Dieta"
+    "Escolher Plano"
   ];
 
   const handleUserDataSubmit = (data: UserData) => {
     console.log("Received user data:", data);
     setUserData(data);
     console.log("Setting current step to 2");
-    setCurrentStep(2); // Vai direto para o primeiro passo de seleção de alimentos
+    setCurrentStep(2);
   };
 
   const handleFoodSelection = (mealType: keyof SelectedFoods, foods: string[]) => {
@@ -159,7 +159,11 @@ export default function Home() {
               </div>
               <div className="flex items-center space-x-4">
                 <Badge variant="secondary" className="bg-green-100 text-green-800 px-3 py-1">3</Badge>
-                <p className="text-gray-700">Receba sua dieta personalizada completa</p>
+                <p className="text-gray-700">Escolha seu plano e faça o pagamento</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <Badge variant="secondary" className="bg-green-100 text-green-800 px-3 py-1">4</Badge>
+                <p className="text-gray-700">Receba sua dieta personalizada</p>
               </div>
               
               <div className="pt-6">
@@ -216,21 +220,10 @@ export default function Home() {
 
   if (currentStep === 7) {
     return (
-      <DietResult 
+      <PlansPage 
         userData={userData!}
         selectedFoods={selectedFoods}
         onBack={prevStep}
-        onRestart={() => {
-          setCurrentStep(0);
-          setUserData(null);
-          setSelectedFoods({
-            breakfast: [],
-            morningSnack: [],
-            lunch: [],
-            afternoonSnack: [],
-            dinner: []
-          });
-        }}
       />
     );
   }
