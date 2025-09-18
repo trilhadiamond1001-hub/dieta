@@ -61,13 +61,6 @@ export default function Dashboard() {
 
   const menuItems = [
     { 
-      id: 'diet-builder', 
-      label: 'Construtor de Dieta', 
-      description: 'Configure sua dieta',
-      icon: <FileText className="h-5 w-5" />,
-      hasIndicator: false
-    },
-    { 
       id: 'my-diet', 
       label: 'Minha Dieta', 
       description: 'Visualize sua dieta',
@@ -393,17 +386,6 @@ export default function Dashboard() {
           </div>
         )}
 
-        {currentPage === 'diet-builder' && (
-          <div className="max-w-4xl mx-auto">
-            <Button
-              onClick={() => setShowConstructorFlow(true)}
-              className="mb-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
-            >
-              Iniciar Construtor de Dieta
-            </Button>
-            <DietBuilderPage user={user} setUser={setUser} />
-          </div>
-        )}
         {currentPage === 'my-diet' && <MyDietPage user={user} />}
         {currentPage === 'plans' && <PlansPage user={user} setUser={setUser} />}
         
