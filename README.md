@@ -2,30 +2,48 @@
 
 Sistema completo de criação e gerenciamento de dietas personalizadas com área do cliente, painel administrativo e sistema de pagamentos.
 
-## 🚀 Funcionalidades Principais
+## 🚀 Deploy na Vercel
 
-### 👤 **Área do Cliente**
-- ✅ Autenticação segura (JWT)
-- ✅ Construtor de dieta interativo
-- ✅ Seleção de alimentos por refeição
-- ✅ Visualização da dieta personalizada
-- ✅ Sistema de planos e pagamentos
-- ✅ Acompanhamento de status
+### **Pré-requisitos**
+1. Conta na Vercel
+2. Repositório no GitHub
+3. Banco PostgreSQL (recomendado: Vercel Postgres)
 
-### 👨‍💼 **Painel Administrativo**
-- ✅ Dashboard com métricas em tempo real
-- ✅ Gestão completa de usuários
-- ✅ Editor de dietas (HTML + Estruturado)
-- ✅ CRUD de planos de assinatura
-- ✅ Sistema de configurações
-- ✅ Logs de auditoria completos
+### **Configuração Rápida**
 
-### 🔐 **Segurança e RBAC**
-- ✅ Controle de acesso por função (USER/ADMIN)
-- ✅ Proteção de rotas
-- ✅ Logs de auditoria
-- ✅ Soft delete
-- ✅ Validação de dados
+1. **Clone e configure o projeto:**
+```bash
+git clone <seu-repo>
+cd dieta-facil-saas
+
+# Execute o script de configuração
+chmod +x scripts/setup-vercel.sh
+./scripts/setup-vercel.sh
+```
+
+2. **Configure o banco na Vercel:**
+   - Vá em Storage → Create → Postgres
+   - Copie as variáveis de ambiente
+
+3. **Configure as variáveis de ambiente na Vercel:**
+```env
+DATABASE_URL=postgresql://...
+DIRECT_URL=postgresql://...
+JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters
+NEXTAUTH_SECRET=your-nextauth-secret
+NEXTAUTH_URL=https://your-domain.vercel.app
+ADMIN_PASSWORD=admin123
+NODE_ENV=production
+```
+
+4. **Deploy:**
+   - Conecte o repositório GitHub na Vercel
+   - Deploy automático
+
+### **Acesso ao Sistema**
+- **Cliente:** https://your-domain.vercel.app
+- **Admin:** https://your-domain.vercel.app/admin-panel
+- **Credenciais Admin:** admin@dietafacil.com / admin123
 
 ## 🛠️ Stack Tecnológica
 
@@ -47,43 +65,22 @@ Sistema completo de criação e gerenciamento de dietas personalizadas com área
 - **Vercel** - Deploy e hosting
 - **Vercel Postgres** - Banco de dados
 
-## 📊 Modelagem de Dados
+## 📊 Funcionalidades Principais
 
-### **Tabelas Principais**
+### 👨‍💼 **Painel Administrativo**
+- ✅ Dashboard com métricas em tempo real
+- ✅ Gestão completa de usuários (5 abas)
+- ✅ Editor de dietas (HTML + estruturado)
+- ✅ CRUD de planos de assinatura
+- ✅ Sistema de configurações
+- ✅ Logs de auditoria completos
 
-```sql
--- Usuários
-users: id, name, email, password, role, is_active, created_at, updated_at, deleted_at
-
--- Planos
-plans: id, name, price, description, features, checkout_url, is_active, sort_order
-
--- Planos dos Usuários
-user_plans: id, user_id, plan_id, plan_active, started_at, ends_at
-
--- Questionários
-questionnaires: id, user_id, answers(json), updated_at
-
--- Dietas
-diets: id, user_id, diet_html, diet_online_url, diet_active, structure_json, totals_json, updated_by
-
--- Logs de Auditoria
-audit_logs: id, actor_admin_id, user_id, action, payload(json), created_at
-
--- Configurações
-settings: id, key, value(json), created_at, updated_at
-```
-
-## 🔄 Estados e Regras de Negócio
-
-### **Estados do Usuário**
-- `plan_active`: boolean → Controla se o usuário tem plano ativo
-- `diet_active`: boolean → Controla se a dieta está publicada
-
-### **Regras de Exibição**
-- `plan_active = false` → Usuário não vê dieta (mesmo se existir)
-- `plan_active = true + diet_active = false` → "Dieta sendo preparada"
-- `plan_active = true + diet_active = true` → Dieta liberada
+### 🔐 **Segurança e RBAC**
+- ✅ Controle de acesso por função (USER/ADMIN)
+- ✅ Proteção de rotas
+- ✅ Logs de auditoria
+- ✅ Soft delete
+- ✅ Validação de dados
 
 ## 🌐 API Endpoints
 
@@ -117,97 +114,16 @@ GET /api/admin/settings - Buscar configurações
 PUT /api/admin/settings - Atualizar configurações
 ```
 
-### **Admin - Logs**
-```
-GET /api/admin/logs?userId=&action=&page= - Logs de auditoria
-```
+## 🔄 Estados e Regras de Negócio
 
-## 🚀 Como Executar
+### **Estados do Usuário**
+- `plan_active`: boolean → Controla se o usuário tem plano ativo
+- `diet_active`: boolean → Controla se a dieta está publicada
 
-### **1. Pré-requisitos**
-```bash
-Node.js 18+
-PostgreSQL
-npm ou yarn
-```
-
-### **2. Instalação**
-```bash
-# Clone o repositório
-git clone <repo-url>
-cd dieta-facil
-
-# Instale as dependências
-npm install
-
-# Configure as variáveis de ambiente
-cp .env.example .env.local
-```
-
-### **3. Configuração do Banco**
-```bash
-# Configure a DATABASE_URL no .env.local
-DATABASE_URL="postgresql://user:password@localhost:5432/dietafacil"
-
-# Execute as migrações
-npx prisma migrate dev
-
-# Execute o seed (dados iniciais)
-npx prisma db seed
-```
-
-### **4. Executar em Desenvolvimento**
-```bash
-npm run dev
-```
-
-### **5. Acessar o Sistema**
-- **Cliente:** http://localhost:3000
-- **Admin:** http://localhost:3000/admin-panel
-- **Credenciais Admin:** admin@dietafacil.com / admin123
-
-## 🔧 Configuração de Produção
-
-### **Variáveis de Ambiente**
-```env
-# Banco de dados
-DATABASE_URL=postgresql://...
-
-# Autenticação
-JWT_SECRET=your-super-secret-jwt-key
-
-# Next.js
-NEXTAUTH_SECRET=your-nextauth-secret
-NEXTAUTH_URL=https://your-domain.com
-```
-
-### **Deploy na Vercel**
-1. Conecte o repositório GitHub
-2. Configure as variáveis de ambiente
-3. Configure o banco Vercel Postgres
-4. Deploy automático
-
-## 📱 Fluxo do Usuário
-
-### **1. Cadastro/Login**
-```
-/ → /auth → /dashboard
-```
-
-### **2. Primeira Vez**
-```
-/dashboard → Construtor Automático → Seleção de Alimentos → Planos → Pagamento
-```
-
-### **3. Usuário Existente**
-```
-/dashboard → Navegação via Sidebar → Minha Dieta/Planos/Configurações
-```
-
-### **4. Admin**
-```
-/admin-panel → Dashboard → Usuários/Planos/Configurações
-```
+### **Regras de Exibição**
+- `plan_active = false` → Usuário não vê dieta (mesmo se existir)
+- `plan_active = true + diet_active = false` → "Dieta sendo preparada"
+- `plan_active = true + diet_active = true` → Dieta liberada
 
 ## 👨‍💼 Funcionalidades do Admin
 
@@ -251,13 +167,6 @@ NEXTAUTH_URL=https://your-domain.com
 - `UPDATE_SETTINGS` - Alteração de configurações
 - `DELETE_USER` - Exclusão de usuário
 
-### **Informações Registradas**
-- **Quem:** ID e nome do admin que executou
-- **O quê:** Tipo da ação executada
-- **Quando:** Timestamp da ação
-- **Onde:** ID do usuário alvo (se aplicável)
-- **Detalhes:** Payload com dados específicos
-
 ## 🔒 Segurança
 
 ### **Autenticação**
@@ -274,24 +183,6 @@ NEXTAUTH_URL=https://your-domain.com
 - ✅ Validação de inputs no frontend e backend
 - ✅ Sanitização de HTML para dietas
 - ✅ Confirmações para ações destrutivas
-
-### **Auditoria**
-- ✅ Log de todas as ações críticas
-- ✅ Rastreamento de alterações
-- ✅ Soft delete para preservar histórico
-
-## 📈 Métricas e Monitoramento
-
-### **KPIs Disponíveis**
-- 👥 **Total de usuários** ativos
-- 💳 **Planos ativos** (usuários pagantes)
-- 👨‍💼 **Administradores** cadastrados
-- ⏳ **Dietas pendentes** (pagos sem dieta)
-
-### **Relatórios**
-- 📊 **Dashboard visual** com cards de métricas
-- 📋 **Lista de usuários** com filtros avançados
-- 📈 **Histórico de ações** via logs de auditoria
 
 ## 🎯 Critérios de Aceite
 
@@ -330,27 +221,49 @@ NEXTAUTH_URL=https://your-domain.com
 - [x] Informações completas (quem, quando, o quê)
 - [x] Visualização no painel admin
 
-## 🚀 Próximos Passos
+## 🚀 Desenvolvimento Local
 
-### **Curto Prazo**
-- [ ] Sistema de notificações por email
-- [ ] Geração de PDF das dietas
-- [ ] Upload de imagens para logos
-- [ ] Backup automático
+### **1. Pré-requisitos**
+```bash
+Node.js 18+
+PostgreSQL
+npm
+```
 
-### **Médio Prazo**
-- [ ] App mobile (React Native)
-- [ ] Integração com provedores de pagamento reais
-- [ ] Sistema de templates de dieta
-- [ ] Relatórios avançados
+### **2. Instalação**
+```bash
+# Clone o repositório
+git clone <repo-url>
+cd dieta-facil
 
-### **Longo Prazo**
-- [ ] IA para recomendações automáticas
-- [ ] Marketplace de nutricionistas
-- [ ] Comunidade de usuários
-- [ ] Programa de afiliados
+# Instale as dependências
+npm install --legacy-peer-deps
 
----
+# Configure as variáveis de ambiente
+cp .env.example .env.local
+```
+
+### **3. Configuração do Banco**
+```bash
+# Configure a DATABASE_URL no .env.local
+DATABASE_URL="postgresql://user:password@localhost:5432/dietafacil"
+
+# Execute as migrações
+npx prisma migrate dev
+
+# Execute o seed (dados iniciais)
+npx prisma db seed
+```
+
+### **4. Executar em Desenvolvimento**
+```bash
+npm run dev
+```
+
+### **5. Acessar o Sistema**
+- **Cliente:** http://localhost:3000
+- **Admin:** http://localhost:3000/admin-panel
+- **Credenciais Admin:** admin@dietafacil.com / admin123
 
 ## 📞 Suporte
 
