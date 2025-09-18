@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Check, CreditCard } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CreditCard, Utensils, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SelectedFoods } from "@/types";
 
@@ -241,28 +241,36 @@ export function FoodSelection({
               Voltar
             </Button>
             
-            <Button 
-              onClick={onNext}
-              disabled={!canProceed}
-              className={cn(
-                "px-8 py-3",
-                canProceed 
-                  ? "bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white" 
-                  : "bg-gray-300 text-gray-500 cursor-not-allowed"
-              )}
-            >
-              {isLastStep ? (
-                <>
-                  <CreditCard className="h-4 w-4 mr-2" />
-                  Escolher Plano
-                </>
-              ) : (
-                <>
-                  Próximo
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </>
-              )}
-            </Button>
+            {isLastStep ? (
+              <Button 
+                onClick={onNext}
+                disabled={!canProceed}
+                className={cn(
+                  "px-12 py-4 text-lg font-bold rounded-xl shadow-xl transform transition-all duration-300",
+                  canProceed 
+                    ? "bg-gradient-to-r from-purple-600 via-pink-600 to-red-500 hover:from-purple-700 hover:via-pink-700 hover:to-red-600 text-white hover:scale-105 hover:shadow-2xl animate-pulse" 
+                    : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                )}
+              >
+                <Sparkles className="h-5 w-5 mr-2" />
+                Montar Minha Dieta
+                <Utensils className="h-5 w-5 ml-2" />
+              </Button>
+            ) : (
+              <Button 
+                onClick={onNext}
+                disabled={!canProceed}
+                className={cn(
+                  "px-8 py-3",
+                  canProceed 
+                    ? "bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white" 
+                    : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                )}
+              >
+                Próximo
+                <ArrowRight className="h-4 w-4 ml-2" />
+              </Button>
+            )}
           </div>
         </div>
       </div>
