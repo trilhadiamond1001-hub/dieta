@@ -162,21 +162,10 @@ export default function Dashboard() {
     );
   }
 
-  // Se deve mostrar o fluxo de construção, mostrar ele em tela cheia
-  if (showConstructorFlow) {
-    return (
-      <DietConstructorFlow 
-        user={user} 
-        setUser={setUser}
-        onComplete={handleConstructorComplete}
-      />
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
-      {/* Header */}
-      <header className="bg-white/90 backdrop-blur-sm shadow-sm border-b border-gray-200">
+      {/* Header - SEMPRE VISÍVEL */}
+      <header className="bg-white/90 backdrop-blur-sm shadow-sm border-b border-gray-200 relative z-30">
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center space-x-4">
             <Button
@@ -209,7 +198,7 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* Sidebar */}
+      {/* Sidebar - SEMPRE VISÍVEL */}
       <div className={`fixed inset-y-0 left-0 z-50 w-80 bg-gradient-to-b from-green-600 to-emerald-800 shadow-xl transform transition-transform duration-300 ease-in-out ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
@@ -249,7 +238,7 @@ export default function Dashboard() {
                 <Button
                   variant="ghost"
                   className={`w-full justify-start p-4 h-auto text-left hover:bg-green-500/30 ${
-                    currentPage === item.id 
+                    (currentPage === item.id || (item.id === 'home' && showConstructorFlow))
                       ? 'bg-green-500/40 text-white' 
                       : 'text-green-100 hover:text-white'
                   }`}
@@ -257,8 +246,10 @@ export default function Dashboard() {
                     if (item.id === 'home') {
                       // Início = Construtor de Dieta
                       setShowConstructorFlow(true);
+                      setCurrentPage('home');
                     } else {
                       setCurrentPage(item.id);
+                      setShowConstructorFlow(false);
                     }
                     setSidebarOpen(false);
                   }}
@@ -302,7 +293,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Overlay */}
+      {/* Overlay - SEMPRE DISPONÍVEL */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-40"
@@ -311,115 +302,131 @@ export default function Dashboard() {
       )}
 
       {/* Main Content */}
-      <main className="p-4">
-        {currentPage === 'dashboard' && (
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-8">
-              <h1 className="text-3xl font-bold text-gray-800 mb-2">
-                Bem-vindo, {user.name}!
-              </h1>
-              <p className="text-gray-600">
-                Sua área exclusiva para criar e acompanhar sua dieta personalizada.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <FileText className="h-6 w-6 text-blue-600" />
-                    <span>Construtor de Dieta</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    Preencha suas preferências e objetivos para criar sua dieta personalizada.
-                  </p>
-                  <Button
-                    onClick={() => setShowConstructorFlow(true)}
-                    className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
-                  >
-                    Abrir Construtor
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Utensils className="h-6 w-6 text-green-600" />
-                    <span>Minha Dieta</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    {user.diet_status === 'active' 
-                      ? 'Sua dieta personalizada está pronta!'
-                      : 'Acompanhe o status da sua dieta.'
-                    }
-                  </p>
-                  <Button
-                    onClick={() => setCurrentPage('my-diet')}
-                    className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
-                  >
-                    Ver Minha Dieta
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <CreditCard className="h-6 w-6 text-purple-600" />
-                    <span>Planos</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">
-                    {user.payment_status === 'paid' 
-                      ? 'Seu plano está ativo.'
-                      : 'Escolha seu plano para liberar sua dieta.'
-                    }
-                  </p>
-                  <Button
-                    onClick={() => setCurrentPage('plans')}
-                    variant={user.payment_status === 'paid' ? 'outline' : 'default'}
-                    className={user.payment_status === 'paid' 
-                      ? '' 
-                      : 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white'
-                    }
-                  >
-                    {user.payment_status === 'paid' ? 'Ver Plano' : 'Escolher Plano'}
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
+      <main className="relative">
+        {/* Construtor Flow - COM HEADER E SIDEBAR DISPONÍVEIS */}
+        {showConstructorFlow && (
+          <div className="pt-0">
+            <DietConstructorFlow 
+              user={user} 
+              setUser={setUser}
+              onComplete={handleConstructorComplete}
+            />
           </div>
         )}
 
-        {currentPage === 'my-diet' && <MyDietPage user={user} />}
-        {currentPage === 'plans' && <PlansPage user={user} setUser={setUser} />}
-        
-        {/* Páginas placeholder */}
-        {currentPage === 'support' && (
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-800 mb-4">Suporte</h1>
-            <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-              <CardContent className="p-8 text-center">
-                <p className="text-gray-600">Em breve: Central de ajuda e suporte ao cliente.</p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-        
-        {currentPage === 'profile' && (
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-800 mb-4">Configurações</h1>
-            <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
-              <CardContent className="p-8 text-center">
-                <p className="text-gray-600">Em breve: Configurações de perfil e preferências.</p>
-              </CardContent>
-            </Card>
+        {/* Outras páginas - COM HEADER E SIDEBAR DISPONÍVEIS */}
+        {!showConstructorFlow && (
+          <div className="p-4">
+            {currentPage === 'dashboard' && (
+              <div className="max-w-4xl mx-auto">
+                <div className="mb-8">
+                  <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                    Bem-vindo, {user.name}!
+                  </h1>
+                  <p className="text-gray-600">
+                    Sua área exclusiva para criar e acompanhar sua dieta personalizada.
+                  </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                    <CardHeader>
+                      <CardTitle className="flex items-center space-x-2">
+                        <FileText className="h-6 w-6 text-blue-600" />
+                        <span>Construtor de Dieta</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 mb-4">
+                        Preencha suas preferências e objetivos para criar sua dieta personalizada.
+                      </p>
+                      <Button
+                        onClick={() => setShowConstructorFlow(true)}
+                        className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
+                      >
+                        Abrir Construtor
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                    <CardHeader>
+                      <CardTitle className="flex items-center space-x-2">
+                        <Utensils className="h-6 w-6 text-green-600" />
+                        <span>Minha Dieta</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 mb-4">
+                        {user.diet_status === 'active' 
+                          ? 'Sua dieta personalizada está pronta!'
+                          : 'Acompanhe o status da sua dieta.'
+                        }
+                      </p>
+                      <Button
+                        onClick={() => setCurrentPage('my-diet')}
+                        className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
+                      >
+                        Ver Minha Dieta
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                    <CardHeader>
+                      <CardTitle className="flex items-center space-x-2">
+                        <CreditCard className="h-6 w-6 text-purple-600" />
+                        <span>Planos</span>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 mb-4">
+                        {user.payment_status === 'paid' 
+                          ? 'Seu plano está ativo.'
+                          : 'Escolha seu plano para liberar sua dieta.'
+                        }
+                      </p>
+                      <Button
+                        onClick={() => setCurrentPage('plans')}
+                        variant={user.payment_status === 'paid' ? 'outline' : 'default'}
+                        className={user.payment_status === 'paid' 
+                          ? '' 
+                          : 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white'
+                        }
+                      >
+                        {user.payment_status === 'paid' ? 'Ver Plano' : 'Escolher Plano'}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            )}
+
+            {currentPage === 'my-diet' && <MyDietPage user={user} />}
+            {currentPage === 'plans' && <PlansPage user={user} setUser={setUser} />}
+            
+            {/* Páginas placeholder */}
+            {currentPage === 'support' && (
+              <div className="max-w-4xl mx-auto">
+                <h1 className="text-3xl font-bold text-gray-800 mb-4">Suporte</h1>
+                <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                  <CardContent className="p-8 text-center">
+                    <p className="text-gray-600">Em breve: Central de ajuda e suporte ao cliente.</p>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
+            {currentPage === 'profile' && (
+              <div className="max-w-4xl mx-auto">
+                <h1 className="text-3xl font-bold text-gray-800 mb-4">Configurações</h1>
+                <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                  <CardContent className="p-8 text-center">
+                    <p className="text-gray-600">Em breve: Configurações de perfil e preferências.</p>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
           </div>
         )}
       </main>
