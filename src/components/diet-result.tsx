@@ -166,9 +166,7 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart, onGener
     'banana-afternoon': 'Banana',
     'mamao-afternoon': 'Mamão',
     'cafe-leite-afternoon': 'Café + Leite Desnatado',
-    'cafe-afternoon': '
-
-',
+    'cafe-afternoon': 'Café',
     'iogurte-afternoon': 'Iogurte',
     
     // Dinner items
