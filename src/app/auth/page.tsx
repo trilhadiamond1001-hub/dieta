@@ -24,15 +24,26 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    console.log('AuthPage carregada');
     // Se já estiver logado, redirecionar
     const userData = localStorage.getItem('user');
     if (userData) {
-      window.location.href = '/dashboard';
+      try {
+        const parsedUser = JSON.parse(userData);
+        if (parsedUser.token && parsedUser.isLoggedIn) {
+          console.log('Usuário já logado, redirecionando...');
+          window.location.href = '/dashboard';
+        }
+      } catch (error) {
+        console.error('Erro ao verificar usuário logado:', error);
+        localStorage.removeItem('user');
+      }
     }
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('Tentando fazer login...');
     setIsLoading(true);
 
     // Simular login
@@ -48,13 +59,17 @@ export default function AuthPage() {
         token: 'mock-jwt-token-' + Date.now()
       };
 
+      console.log('Login realizado, salvando dados:', userData);
       localStorage.setItem('user', JSON.stringify(userData));
+      
+      console.log('Redirecionando para dashboard...');
       window.location.href = '/dashboard';
     }, 1500);
   };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log('Tentando registrar...');
     
     if (registerData.password !== registerData.confirmPassword) {
       alert("As senhas não coincidem");
@@ -76,7 +91,10 @@ export default function AuthPage() {
         token: 'mock-jwt-token-' + Date.now()
       };
 
+      console.log('Registro realizado, salvando dados:', userData);
       localStorage.setItem('user', JSON.stringify(userData));
+      
+      console.log('Redirecionando para dashboard...');
       window.location.href = '/dashboard';
     }, 1500);
   };

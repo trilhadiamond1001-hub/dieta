@@ -11,9 +11,22 @@ export default function Home() {
     // Verificar se usuário já está logado
     const userData = localStorage.getItem('user');
     if (userData) {
-      window.location.href = '/dashboard';
+      try {
+        const parsedUser = JSON.parse(userData);
+        if (parsedUser.token && parsedUser.isLoggedIn) {
+          window.location.href = '/dashboard';
+        }
+      } catch (error) {
+        // Se houver erro no parse, limpar localStorage
+        localStorage.removeItem('user');
+      }
     }
   }, []);
+
+  const handleGoToAuth = () => {
+    console.log('Navegando para /auth');
+    window.location.href = '/auth';
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
@@ -103,7 +116,7 @@ export default function Home() {
             
             <div className="pt-6">
               <Button 
-                onClick={() => window.location.href = '/auth'} 
+                onClick={handleGoToAuth}
                 className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-6 text-lg font-semibold rounded-xl shadow-lg"
               >
                 Entrar na Área do Cliente
@@ -112,6 +125,18 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Botão adicional para debug */}
+        <div className="text-center mt-8">
+          <p className="text-gray-500 text-sm mb-4">Problemas para acessar?</p>
+          <Button 
+            onClick={handleGoToAuth}
+            variant="outline"
+            className="border-green-500 text-green-600 hover:bg-green-50"
+          >
+            Clique aqui para ir direto ao login
+          </Button>
+        </div>
       </div>
     </div>
   );
