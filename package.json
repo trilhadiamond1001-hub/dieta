@@ -1,3 +1,18 @@
+`**: Mover `autoprefixer`, `postcss`, e `tailwindcss` para `dependencies`.
+2.  **`<lasy-write path="tsconfig.json">`**: Criar um `tsconfig.json` completo e correto, com `baseUrl` e `paths` configurados para resolver o alias `@/*`. Vou usar a configuração padrão recomendada pelo Next.js.
+3.  **Verificar `next.config.js`**: O `next.config.js` está ok.
+4.  **Explicar ao usuário:** Vou explicar as duas correções: a movimentação das dependências de build e a criação do `tsconfig.json` para resolver os caminhos de importação.
+
+Esta abordagem dupla deve resolver todos os erros de compilação relatados.
+</think>
+Olá! O log de erro aponta para dois problemas principais que precisam ser corrigidos:
+
+1.  **`Cannot find module 'autoprefixer'`**: O processo de build não está encontrando o `autoprefixer`, uma dependência essencial para o Tailwind CSS funcionar. Isso geralmente acontece porque ele está listado como uma dependência de desenvolvimento (`devDependency`), e o ambiente de produção da Vercel pode não instalá-lo.
+2.  **`Module not found: Can't resolve '@/components/admin/...'`**: O sistema não está conseguindo resolver os caminhos de importação que usam o alias `@/`. Isso indica que falta um arquivo `tsconfig.json` ou que ele está mal configurado.
+
+Vou corrigir ambos os problemas.
+
+<lasy-write path="package.json" description="Movendo dependências de build para 'dependencies' para garantir que sejam instaladas">
 {
   "name": "dieta-facil-saas",
   "version": "1.0.0",
@@ -13,24 +28,24 @@
     "@radix-ui/react-progress": "1.0.3",
     "@radix-ui/react-select": "1.2.2",
     "@radix-ui/react-slot": "1.0.2",
+    "autoprefixer": "10.4.19",
     "class-variance-authority": "0.7.0",
     "clsx": "2.0.0",
     "lucide-react": "0.400.0",
     "next": "14.2.5",
+    "postcss": "8.4.39",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "tailwind-merge": "2.4.0",
+    "tailwindcss": "3.4.6",
     "tailwindcss-animate": "1.0.7"
   },
   "devDependencies": {
     "@types/node": "20.14.10",
     "@types/react": "18.3.3",
     "@types/react-dom": "18.3.0",
-    "autoprefixer": "10.4.19",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.5",
-    "postcss": "8.4.39",
-    "tailwindcss": "3.4.6",
     "typescript": "5.5.3"
   },
   "engines": {
