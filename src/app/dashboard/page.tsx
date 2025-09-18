@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Menu, X, User, Utensils, LogOut, Home, Settings, CreditCard, HelpCircle, FileText } from "lucide-react";
@@ -10,39 +11,46 @@ import { PlansPage } from "@/components/plans-page";
 import { DietConstructorFlow } from "@/components/diet-constructor-flow";
 
 export default function Dashboard() {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState('home');
   const [user, setUser] = useState<any>(null);
   const [showConstructorFlow, setShowConstructorFlow] = useState(false);
 
   useEffect(() => {
+    console.log('Dashboard carregando...');
     // Verificar se usuário está logado
     const userData = localStorage.getItem('user');
     if (userData) {
       const parsedUser = JSON.parse(userData);
       // Verificar se token é válido (simulação)
       if (parsedUser.token && parsedUser.isLoggedIn) {
+        console.log('Usuário logado encontrado:', parsedUser);
         setUser(parsedUser);
         
         // Verificar se é primeira vez (não preencheu construtor)
         const hasFilledConstructor = localStorage.getItem('dietQuestionnaire');
         if (!hasFilledConstructor && parsedUser.diet_status === 'pending_payment') {
+          console.log('Primeira vez - mostrando construtor');
           // Primeira vez - mostrar fluxo de construção
           setShowConstructorFlow(true);
         }
       } else {
+        console.log('Token inválido, redirecionando para login');
         // Token inválido, redirecionar para login
         localStorage.removeItem('user');
-        window.location.href = '/auth';
+        router.push('/auth');
       }
     } else {
-      window.location.href = '/auth';
+      console.log('Usuário não logado, redirecionando para login');
+      router.push('/auth');
     }
-  }, []);
+  }, [router]);
 
   const handleLogout = () => {
+    console.log('Fazendo logout...');
     localStorage.removeItem('user');
-    window.location.href = '/';
+    router.push('/');
   };
 
   const handleConstructorComplete = () => {
@@ -92,7 +100,10 @@ export default function Dashboard() {
   if (!user) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Carregando dashboard...</p>
+        </div>
       </div>
     );
   }
@@ -185,7 +196,7 @@ export default function Dashboard() {
                   variant={currentPage === item.id ? "default" : "ghost"}
                   className={`w-full justify-start ${
                     currentPage === item.id 
-                      ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white' 
+                      ? 'bg-gradient-to-r from-green-500 to-emerald-600  text-white' 
                       : 'hover:bg-green-50'
                   }`}
                   onClick={() => {

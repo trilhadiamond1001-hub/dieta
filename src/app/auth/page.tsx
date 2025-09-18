@@ -1,14 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Utensils, User, Mail, Lock } from "lucide-react";
+import { Utensils, User, Mail, Lock, ArrowLeft } from "lucide-react";
 
 export default function AuthPage() {
+  const router = useRouter();
+  
   const [loginData, setLoginData] = useState({
     email: "",
     password: ""
@@ -24,7 +27,7 @@ export default function AuthPage() {
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
-    console.log('AuthPage carregada');
+    console.log('AuthPage carregada com sucesso!');
     // Se já estiver logado, redirecionar
     const userData = localStorage.getItem('user');
     if (userData) {
@@ -32,14 +35,14 @@ export default function AuthPage() {
         const parsedUser = JSON.parse(userData);
         if (parsedUser.token && parsedUser.isLoggedIn) {
           console.log('Usuário já logado, redirecionando...');
-          window.location.href = '/dashboard';
+          router.push('/dashboard');
         }
       } catch (error) {
         console.error('Erro ao verificar usuário logado:', error);
         localStorage.removeItem('user');
       }
     }
-  }, []);
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,7 +66,8 @@ export default function AuthPage() {
       localStorage.setItem('user', JSON.stringify(userData));
       
       console.log('Redirecionando para dashboard...');
-      window.location.href = '/dashboard';
+      router.push('/dashboard');
+      setIsLoading(false);
     }, 1500);
   };
 
@@ -95,7 +99,8 @@ export default function AuthPage() {
       localStorage.setItem('user', JSON.stringify(userData));
       
       console.log('Redirecionando para dashboard...');
-      window.location.href = '/dashboard';
+      router.push('/dashboard');
+      setIsLoading(false);
     }, 1500);
   };
 
@@ -263,11 +268,19 @@ export default function AuthPage() {
         <div className="text-center mt-6">
           <Button 
             variant="ghost" 
-            onClick={() => window.location.href = '/'}
+            onClick={() => router.push('/')}
             className="text-gray-500 hover:text-gray-700"
           >
-            ← Voltar ao início
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Voltar ao início
           </Button>
+        </div>
+
+        {/* Debug info */}
+        <div className="text-center mt-4 p-3 bg-white/50 rounded-lg">
+          <p className="text-xs text-gray-500">
+            ✅ Página de login carregada com sucesso!
+          </p>
         </div>
       </div>
     </div>
