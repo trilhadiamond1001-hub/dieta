@@ -27,15 +27,7 @@ export default function Home() {
   }, [router]);
 
   const handleGoToAuth = () => {
-    console.log('Clicou no botão - Navegando para /auth');
-    try {
-      router.push('/auth');
-      console.log('Router.push executado');
-    } catch (error) {
-      console.error('Erro ao navegar:', error);
-      // Fallback para window.location
-      window.location.href = '/auth';
-    }
+    router.push('/auth');
   };
 
   return (
@@ -135,47 +127,6 @@ export default function Home() {
             </div>
           </CardContent>
         </Card>
-
-        {/* Debug Section */}
-        <div className="text-center mt-8 space-y-4">
-          <p className="text-gray-500 text-sm">Problemas para acessar?</p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              onClick={handleGoToAuth}
-              variant="outline"
-              className="border-green-500 text-green-600 hover:bg-green-50"
-            >
-              Tentar Novamente
-            </Button>
-            
-            <Button 
-              onClick={() => {
-                console.log('Teste direto com window.location');
-                window.location.href = '/auth';
-              }}
-              variant="outline"
-              className="border-blue-500 text-blue-600 hover:bg-blue-50"
-            >
-              Método Alternativo
-            </Button>
-            
-            <Button 
-              onClick={() => {
-                console.log('Teste de rota simples');
-                router.push('/test');
-              }}
-              variant="outline"
-              className="border-purple-500 text-purple-600 hover:bg-purple-50"
-            >
-              Testar Roteamento
-            </Button>
-          </div>
-          
-          <div className="text-xs text-gray-400 mt-4">
-            <p>Debug: Abra F12 → Console para ver logs</p>
-          </div>
-        </div>
       </div>
     </div>
   );

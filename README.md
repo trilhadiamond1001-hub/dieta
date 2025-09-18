@@ -2,72 +2,71 @@
 
 Sistema completo de criação e gerenciamento de dietas personalizadas com área do cliente, painel administrativo e sistema de pagamentos.
 
-## 🚀 Deploy na Vercel
+## 🚀 Deploy na Vercel - Guia Completo
 
 ### **Pré-requisitos**
 1. Conta na Vercel
 2. Repositório no GitHub
-3. Banco PostgreSQL (recomendado: Vercel Postgres)
+3. Banco PostgreSQL (Vercel Postgres recomendado)
 
-### **Configuração Rápida**
+### **Passo a Passo para Deploy**
 
-1. **Clone e configure o projeto:**
+#### **1. Preparar o Repositório**
 ```bash
-git clone <seu-repo>
-cd dieta-facil-saas
+# Clone o projeto
+git clone https://github.com/trilhadiamond1001-hub/app-gerar-dieta.git
+cd app-gerar-dieta
 
-# Execute o script de configuração
-chmod +x scripts/setup-vercel.sh
-./scripts/setup-vercel.sh
+# Instalar dependências
+npm install --force
+
+# Testar localmente
+npm run dev
 ```
 
-2. **Configure o banco na Vercel:**
-   - Vá em Storage → Create → Postgres
-   - Copie as variáveis de ambiente
+#### **2. Configurar Banco de Dados na Vercel**
+1. Acesse [vercel.com](https://vercel.com)
+2. Vá em **Storage** → **Create** → **Postgres**
+3. Copie as variáveis de ambiente geradas
 
-3. **Configure as variáveis de ambiente na Vercel:**
+#### **3. Configurar Variáveis de Ambiente**
+Na Vercel, vá em **Settings** → **Environment Variables** e adicione:
+
 ```env
+# Database (copie da Vercel Postgres)
 DATABASE_URL=postgresql://...
 DIRECT_URL=postgresql://...
+
+# Authentication (gere chaves seguras)
 JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters
-NEXTAUTH_SECRET=your-nextauth-secret
-NEXTAUTH_URL=https://your-domain.vercel.app
-ADMIN_PASSWORD=admin123
+NEXTAUTH_SECRET=your-nextauth-secret-key
+NEXTAUTH_URL=https://your-app-name.vercel.app
+
+# App
 NODE_ENV=production
+SKIP_ENV_VALIDATION=1
 ```
 
-4. **Deploy:**
-   - Conecte o repositório GitHub na Vercel
-   - Deploy automático
+#### **4. Deploy Automático**
+1. Conecte o repositório GitHub na Vercel
+2. A Vercel detectará automaticamente que é um projeto Next.js
+3. O deploy será feito automaticamente
+
+#### **5. Configurar Banco (Primeira vez)**
+Após o primeiro deploy, execute no terminal da Vercel:
+```bash
+npx prisma db push
+npx prisma db seed
+```
 
 ### **Acesso ao Sistema**
-- **Cliente:** https://your-domain.vercel.app
-- **Admin:** https://your-domain.vercel.app/admin-panel
-- **Credenciais Admin:** admin@dietafacil.com / admin123
+- **Site:** https://your-app-name.vercel.app
+- **Admin:** https://your-app-name.vercel.app/admin-panel
+- **Login Admin:** admin@dietafacil.com / admin123
 
-## 🛠️ Stack Tecnológica
+## 🛠️ Funcionalidades
 
-### **Frontend**
-- **Next.js 15** - Framework React
-- **TypeScript** - Tipagem estática
-- **Tailwind CSS** - Estilização
-- **Shadcn/UI** - Componentes
-- **Lucide React** - Ícones
-
-### **Backend**
-- **Next.js API Routes** - API REST
-- **Prisma** - ORM
-- **PostgreSQL** - Banco de dados
-- **JWT** - Autenticação
-- **bcryptjs** - Hash de senhas
-
-### **Infraestrutura**
-- **Vercel** - Deploy e hosting
-- **Vercel Postgres** - Banco de dados
-
-## 📊 Funcionalidades Principais
-
-### 👨‍💼 **Painel Administrativo**
+### **👨‍💼 Painel Administrativo**
 - ✅ Dashboard com métricas em tempo real
 - ✅ Gestão completa de usuários (5 abas)
 - ✅ Editor de dietas (HTML + estruturado)
@@ -75,205 +74,57 @@ NODE_ENV=production
 - ✅ Sistema de configurações
 - ✅ Logs de auditoria completos
 
-### 🔐 **Segurança e RBAC**
-- ✅ Controle de acesso por função (USER/ADMIN)
-- ✅ Proteção de rotas
-- ✅ Logs de auditoria
-- ✅ Soft delete
-- ✅ Validação de dados
+### **👤 Área do Cliente**
+- ✅ Autenticação segura (JWT)
+- ✅ Construtor de dieta interativo
+- ✅ Seleção de alimentos por refeição
+- ✅ Visualização da dieta personalizada
+- ✅ Sistema de planos e pagamentos
+- ✅ Acompanhamento de status
 
-## 🌐 API Endpoints
+## 🔧 Solução de Problemas
 
-### **Admin - Dashboard**
-```
-GET /api/admin/metrics - Métricas do dashboard
-```
-
-### **Admin - Usuários**
-```
-GET /api/admin/users?query=&filters=&page= - Lista usuários
-GET /api/admin/users/:id - Detalhe do usuário
-PUT /api/admin/users/:id - Atualizar dados
-DELETE /api/admin/users/:id - Soft delete
-PUT /api/admin/users/:id/role - Alterar perfil (USER/ADMIN)
-PUT /api/admin/users/:id/plan - Gerenciar plano
-PUT /api/admin/users/:id/diet - Gerenciar dieta
+### **Deploy Falha no Build**
+```bash
+# Limpar cache e reinstalar
+rm -rf node_modules package-lock.json
+npm install --force
+npm run build
 ```
 
-### **Admin - Planos**
-```
-GET /api/admin/plans - Listar planos
-POST /api/admin/plans - Criar plano
-PUT /api/admin/plans/:id - Atualizar plano
-DELETE /api/admin/plans/:id - Excluir plano
-```
+### **Erro de Banco de Dados**
+1. Verifique se as variáveis DATABASE_URL e DIRECT_URL estão corretas
+2. Execute `npx prisma db push` no terminal da Vercel
+3. Execute `npx prisma generate` se necessário
 
-### **Admin - Configurações**
-```
-GET /api/admin/settings - Buscar configurações
-PUT /api/admin/settings - Atualizar configurações
-```
+### **Erro de Autenticação**
+1. Verifique se JWT_SECRET tem pelo menos 32 caracteres
+2. Confirme se NEXTAUTH_URL aponta para o domínio correto
+3. Regenere as chaves se necessário
 
-## 🔄 Estados e Regras de Negócio
+## 📊 Tecnologias
 
-### **Estados do Usuário**
-- `plan_active`: boolean → Controla se o usuário tem plano ativo
-- `diet_active`: boolean → Controla se a dieta está publicada
-
-### **Regras de Exibição**
-- `plan_active = false` → Usuário não vê dieta (mesmo se existir)
-- `plan_active = true + diet_active = false` → "Dieta sendo preparada"
-- `plan_active = true + diet_active = true` → Dieta liberada
-
-## 👨‍💼 Funcionalidades do Admin
-
-### **Dashboard**
-- 📊 **Métricas:** Total usuários, planos ativos, admins, dietas pendentes
-- 📋 **Últimos cadastros:** Lista dos 5 usuários mais recentes
-- ⚡ **Ações rápidas:** Links diretos para funcionalidades principais
-
-### **Gestão de Usuários**
-- 🔍 **Busca e filtros:** Por nome, email, plano, dieta, perfil
-- ✏️ **Edição completa:** 5 abas (Dados, Plano, Questionário, Dieta, Logs)
-- 🔐 **Controle de acesso:** Promover/remover admin, ativar/desativar
-- 🗑️ **Exclusão segura:** Soft delete com confirmação por email
-
-### **Editor de Dietas**
-- 📝 **Editor HTML:** Para colar dietas prontas
-- 🔗 **URL externa:** Link para dieta hospedada externamente
-- 🎛️ **Controles:** Salvar rascunho vs Publicar dieta
-- 📊 **Estados:** Integração com regras de negócio
-
-### **Gestão de Planos**
-- 💰 **CRUD completo:** Criar, editar, excluir planos
-- 🎯 **Recursos:** Nome, preço, descrição, benefícios, URL checkout
-- 📈 **Métricas:** Quantidade de usuários por plano
-- 🔄 **Ordenação:** Controle da ordem de exibição
-
-### **Configurações**
-- 📱 **WhatsApp:** URL e texto padrão para suporte
-- 🎨 **Branding:** Nome do app, logo
-- 📄 **Políticas:** Links para termos e privacidade
-- ⚙️ **Sistema:** Status e configurações gerais
-
-## 🔍 Logs de Auditoria
-
-### **Ações Registradas**
-- `UPDATE_USER` - Alteração de dados do usuário
-- `PROMOTE_ADMIN` / `DEMOTE_ADMIN` - Mudança de perfil
-- `ACTIVATE_PLAN` / `DEACTIVATE_PLAN` - Gestão de planos
-- `PUBLISH_DIET` / `SAVE_DIET_DRAFT` - Gestão de dietas
-- `CREATE_PLAN` / `UPDATE_PLAN` / `DELETE_PLAN` - CRUD de planos
-- `UPDATE_SETTINGS` - Alteração de configurações
-- `DELETE_USER` - Exclusão de usuário
+- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS
+- **Backend:** Next.js API Routes, Prisma ORM
+- **Banco:** PostgreSQL (Vercel Postgres)
+- **Deploy:** Vercel
+- **Autenticação:** JWT + bcrypt
 
 ## 🔒 Segurança
 
-### **Autenticação**
-- ✅ JWT com expiração de 7 dias
-- ✅ Hash bcrypt para senhas (salt 12)
-- ✅ Verificação de token em todas as rotas protegidas
-
-### **Autorização**
-- ✅ RBAC com perfis USER e ADMIN
-- ✅ Middleware de verificação de admin
-- ✅ Proteção de rotas sensíveis
-
-### **Validação**
-- ✅ Validação de inputs no frontend e backend
-- ✅ Sanitização de HTML para dietas
-- ✅ Confirmações para ações destrutivas
-
-## 🎯 Critérios de Aceite
-
-### ✅ **Dashboard Admin**
-- [x] Métricas corretas e atualizadas
-- [x] Últimos cadastros funcionando
-- [x] Ações rápidas navegando corretamente
-
-### ✅ **Gestão de Usuários**
-- [x] Busca e filtros funcionando
-- [x] Edição completa com 5 abas
-- [x] Promover/remover admin
-- [x] Ativar/desativar planos
-- [x] Publicar/despublicar dietas
-- [x] Exclusão com confirmação
-
-### ✅ **Estados e Regras**
-- [x] plan_active controla acesso à dieta
-- [x] diet_active controla exibição do conteúdo
-- [x] Mensagens corretas por estado
-- [x] Integração frontend-backend
-
-### ✅ **CRUD de Planos**
-- [x] Criar, editar, excluir planos
-- [x] Campos completos (nome, preço, benefícios, etc.)
-- [x] Validação de exclusão (usuários associados)
-
-### ✅ **Configurações**
-- [x] WhatsApp configurável
-- [x] Branding personalizável
-- [x] Políticas editáveis
-- [x] Persistência das configurações
-
-### ✅ **Logs e Auditoria**
-- [x] Todas as ações críticas registradas
-- [x] Informações completas (quem, quando, o quê)
-- [x] Visualização no painel admin
-
-## 🚀 Desenvolvimento Local
-
-### **1. Pré-requisitos**
-```bash
-Node.js 18+
-PostgreSQL
-npm
-```
-
-### **2. Instalação**
-```bash
-# Clone o repositório
-git clone <repo-url>
-cd dieta-facil
-
-# Instale as dependências
-npm install --legacy-peer-deps
-
-# Configure as variáveis de ambiente
-cp .env.example .env.local
-```
-
-### **3. Configuração do Banco**
-```bash
-# Configure a DATABASE_URL no .env.local
-DATABASE_URL="postgresql://user:password@localhost:5432/dietafacil"
-
-# Execute as migrações
-npx prisma migrate dev
-
-# Execute o seed (dados iniciais)
-npx prisma db seed
-```
-
-### **4. Executar em Desenvolvimento**
-```bash
-npm run dev
-```
-
-### **5. Acessar o Sistema**
-- **Cliente:** http://localhost:3000
-- **Admin:** http://localhost:3000/admin-panel
-- **Credenciais Admin:** admin@dietafacil.com / admin123
+- ✅ Autenticação JWT segura
+- ✅ Hash de senhas com bcrypt
+- ✅ Controle de acesso por função (RBAC)
+- ✅ Proteção de rotas
+- ✅ Logs de auditoria
+- ✅ Validação de dados
 
 ## 📞 Suporte
 
-Para dúvidas ou suporte técnico:
+Para problemas de deploy ou dúvidas:
+- **GitHub Issues:** [Criar issue](https://github.com/trilhadiamond1001-hub/app-gerar-dieta/issues)
 - **Email:** suporte@dietafacil.com
-- **WhatsApp:** Configurável no painel admin
-- **Documentação:** Este README
 
 ---
 
-**Sistema completo e pronto para produção!** 🎉
-
-Todas as funcionalidades especificadas foram implementadas e testadas. O sistema está preparado para uso em produção com as devidas configurações de ambiente.
+**Sistema pronto para produção!** 🎉

@@ -38,14 +38,13 @@ model Plan {
   name        String
   price       Float
   description String?
-  features    Json?    // Array de features/benefícios
+  features    Json?
   checkoutUrl String?  @map("checkout_url")
   isActive    Boolean  @default(true) @map("is_active")
   sortOrder   Int      @default(0) @map("sort_order")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  // Relacionamentos
   userPlans UserPlan[]
 
   @@map("plans")
@@ -61,7 +60,6 @@ model UserPlan {
   createdAt  DateTime  @default(now()) @map("created_at")
   updatedAt  DateTime  @updatedAt @map("updated_at")
 
-  // Relacionamentos
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   plan Plan @relation(fields: [planId], references: [id])
 
@@ -71,11 +69,10 @@ model UserPlan {
 model Questionnaire {
   id        String   @id @default(cuid())
   userId    String   @unique @map("user_id")
-  answers   Json     // Todas as respostas do construtor
+  answers   Json
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  // Relacionamentos
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("questionnaires")
@@ -87,13 +84,12 @@ model Diet {
   dietHtml       String?  @map("diet_html") @db.Text
   dietOnlineUrl  String?  @map("diet_online_url")
   dietActive     Boolean  @default(false) @map("diet_active")
-  structureJson  Json?    @map("structure_json") // Estrutura por dias/refeições
-  totalsJson     Json?    @map("totals_json")    // Totais de calorias
+  structureJson  Json?    @map("structure_json")
+  totalsJson     Json?    @map("totals_json")
   createdAt      DateTime @default(now()) @map("created_at")
   updatedAt      DateTime @updatedAt @map("updated_at")
-  updatedBy      String?  @map("updated_by") // ID do admin que fez a última alteração
+  updatedBy      String?  @map("updated_by")
 
-  // Relacionamentos
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("diets")
@@ -102,12 +98,11 @@ model Diet {
 model AuditLog {
   id            String   @id @default(cuid())
   actorAdminId  String   @map("actor_admin_id")
-  userId        String?  @map("user_id") // Usuário alvo da ação (opcional)
-  action        String   // Tipo da ação (ex: "PROMOTE_ADMIN", "ACTIVATE_PLAN", etc.)
-  payload       Json?    // Dados da ação
+  userId        String?  @map("user_id")
+  action        String
+  payload       Json?
   createdAt     DateTime @default(now()) @map("created_at")
 
-  // Relacionamentos
   admin User  @relation("AdminActor", fields: [actorAdminId], references: [id])
   user  User? @relation("UserTarget", fields: [userId], references: [id])
 

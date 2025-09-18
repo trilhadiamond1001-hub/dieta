@@ -1,12 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Configuração para funcionar no ambiente Lasy
+  // Configuração para funcionar no ambiente Vercel
   assetPrefix: "",
   basePath: "",
-  // Desabilitar strict mode para compatibilidade
-  reactStrictMode: false,
-
-  // Configurações para melhor compatibilidade de deploy (baseado na v0)
+  
+  // Configurações para melhor compatibilidade de deploy
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -15,6 +13,24 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  
+  // Configurações experimentais
+  experimental: {
+    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs", "jsonwebtoken"],
+  },
+  
+  // Webpack config para resolver problemas
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        fs: false,
+        net: false,
+        tls: false,
+        crypto: false,
+      };
+    }
+    return config;
   },
 };
 

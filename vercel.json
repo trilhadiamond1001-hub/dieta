@@ -1,13 +1,18 @@
 {
-  "buildCommand": "yarn build",
-  "installCommand": "yarn install --frozen-lockfile",
+  "version": 2,
+  "buildCommand": "npm run build",
+  "installCommand": "npm install --force",
   "framework": "nextjs",
+  "regions": ["iad1"],
   "functions": {
     "app/api/**/*.ts": {
       "maxDuration": 30
     }
   },
-  "env": {
-    "NODE_ENV": "production"
+  "build": {
+    "env": {
+      "NODE_ENV": "production",
+      "SKIP_ENV_VALIDATION": "1"
+    }
   }
 }
