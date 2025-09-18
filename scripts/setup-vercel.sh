@@ -2,22 +2,22 @@
 
 echo "🔧 Configurando projeto para deploy na Vercel..."
 
-# Remover arquivos de lock do pnpm
-echo "📦 Removendo arquivos do pnpm..."
+# Remover arquivos de lock problemáticos
+echo "📦 Limpando arquivos de lock..."
 rm -f pnpm-lock.yaml
-rm -f yarn.lock
+rm -f package-lock.json
 
 # Limpar node_modules
 echo "🧹 Limpando node_modules..."
 rm -rf node_modules
 
-# Instalar dependências com npm
-echo "📥 Instalando dependências com npm..."
-npm install --legacy-peer-deps
+# Instalar dependências com yarn
+echo "📥 Instalando dependências com yarn..."
+yarn install
 
 # Gerar cliente Prisma
 echo "🗄️ Gerando cliente Prisma..."
-npx prisma generate
+yarn prisma generate
 
-echo "✅ Projeto configurado para Vercel!"
+echo "✅ Projeto configurado para Vercel com Yarn!"
 echo "🚀 Agora você pode fazer deploy na Vercel"
