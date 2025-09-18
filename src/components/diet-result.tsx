@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Download, Share2, Clock, Target, Activity, User } from "lucide-react";
-import { UserData, SelectedFoods } from "@/app/page";
+import { UserData, SelectedFoods } from "@/types";
 
 interface DietResultProps {
   userData: UserData;
@@ -53,7 +53,7 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
     dinner: Math.round(totalCalories * 0.2)
   };
 
-  const mealTimes = userData.mealTimes.split(',').map(time => time.trim());
+  const mealTimes = userData.mealTimes.split(',').map((time: string) => time.trim());
 
   const meals = [
     {
@@ -280,7 +280,7 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
                 </CardHeader>
                 <CardContent className="p-6">
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {meal.foods.map((foodId, foodIndex) => (
+                    {meal.foods.map((foodId: string, foodIndex: number) => (
                       <div key={foodIndex} className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
                         <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                         <span className="text-gray-700 font-medium">

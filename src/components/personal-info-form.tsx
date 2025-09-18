@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, User, Target, Activity } from "lucide-react";
-import { UserData } from "@/app/page";
+import { UserData } from "@/types";
 
 interface PersonalInfoFormProps {
   onSubmit: (data: UserData) => void;
