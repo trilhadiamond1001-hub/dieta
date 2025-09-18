@@ -114,22 +114,22 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
     'biscoito-agua-sal': 'Biscoito de Água e Sal',
     'biscoito-arroz': 'Biscoito de Arroz',
     
-    // Snacks
-    'pao-frango': 'Pão + Frango',
-    'pao-ovo': 'Pão + Ovo',
-    'pao-queijo': 'Pão + Queijo',
-    'pao-presunto-queijo': 'Pão + Presunto e Queijo',
-    'tapioca-queijo': 'Tapioca de Queijo',
-    'tapioca-frango': 'Tapioca de Frango',
-    'cuscuz-ovo': 'Cuscuz + Ovo',
-    'pao-queijo-food': 'Pão de Queijo',
-    'omelete': 'Omelete',
-    'maca-snack': 'Maçã',
-    'banana-snack': 'Banana',
-    'mamao-snack': 'Mamão',
-    'cafe-leite': 'Café + Leite Desnatado',
-    'cafe': 'Café',
-    'iogurte': 'Iogurte',
+    // Morning Snacks
+    'pao-frango-morning': 'Pão + Frango',
+    'pao-ovo-morning': 'Pão + Ovo',
+    'pao-queijo-morning': 'Pão + Queijo',
+    'pao-presunto-queijo-morning': 'Pão + Presunto e Queijo',
+    'tapioca-queijo-morning': 'Tapioca de Queijo',
+    'tapioca-frango-morning': 'Tapioca de Frango',
+    'cuscuz-ovo-morning': 'Cuscuz + Ovo',
+    'pao-queijo-food-morning': 'Pão de Queijo',
+    'omelete-morning': 'Omelete',
+    'maca-snack-morning': 'Maçã',
+    'banana-snack-morning': 'Banana',
+    'mamao-snack-morning': 'Mamão',
+    'cafe-leite-morning': 'Café + Leite Desnatado',
+    'cafe-morning': 'Café',
+    'iogurte-morning': 'Iogurte',
     
     // Lunch/Dinner
     'arroz': 'Arroz',
@@ -149,7 +149,44 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
     'peixe': 'Peixe',
     'salada-alface-tomate': 'Salada de Alface e Tomate',
     'salada-alface': 'Salada de Alface',
-    'salada-legumes': 'Salada de Legumes'
+    'salada-legumes': 'Salada de Legumes',
+    
+    // Afternoon Snacks
+    'pao-frango-afternoon': 'Pão + Frango',
+    'pao-ovo-afternoon': 'Pão + Ovo',
+    'pao-queijo-afternoon': 'Pão + Queijo',
+    'pao-presunto-queijo-afternoon': 'Pão + Presunto e Queijo',
+    'tapioca-queijo-afternoon': 'Tapioca de Queijo',
+    'tapioca-frango-afternoon': 'Tapioca de Frango',
+    'cuscuz-ovo-afternoon': 'Cuscuz + Ovo',
+    'pao-queijo-food-afternoon': 'Pão de Queijo',
+    'omelete-afternoon': 'Omelete',
+    'maca-afternoon': 'Maçã',
+    'banana-afternoon': 'Banana',
+    'mamao-afternoon': 'Mamão',
+    'cafe-leite-afternoon': 'Café + Leite Desnatado',
+    'cafe-afternoon': 'Café',
+    'iogurte-afternoon': 'Iogurte',
+    
+    // Dinner items
+    'arroz-dinner': 'Arroz',
+    'feijao-preto-dinner': 'Feijão Preto',
+    'cuscuz-dinner': 'Cuscuz',
+    'macarrao-dinner': 'Macarrão',
+    'batata-doce-dinner': 'Batata Doce',
+    'mandioca-dinner': 'Mandioca',
+    'inhame-dinner': 'Inhame',
+    'batata-inglesa-dinner': 'Batata Inglesa',
+    'abobora-dinner': 'Abóbora',
+    'frango-grelhado-dinner': 'Frango Grelhado',
+    'carne-assada-dinner': 'Carne Assada',
+    'carne-grelhada-dinner': 'Carne Grelhada',
+    'carne-porco-dinner': 'Carne de Porco Lombo',
+    'patinho-moido-dinner': 'Patinho Moído',
+    'peixe-dinner': 'Peixe',
+    'salada-alface-tomate-dinner': 'Salada de Alface e Tomate',
+    'salada-alface-dinner': 'Salada de Alface',
+    'salada-legumes-dinner': 'Salada de Legumes'
   };
 
   return (
@@ -197,7 +234,7 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
             
             <Card className="border-0 shadow-lg bg-gradient-to-br from-green-50 to-emerald-50">
               <CardContent className="p-4 text-center">
-                <User className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <User className="h-8  w-8 text-green-600 mx-auto mb-2" />
                 <p className="text-2xl font-bold text-green-800">{userData.weight}kg</p>
                 <p className="text-sm text-green-600">Peso atual</p>
               </CardContent>
