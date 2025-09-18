@@ -4,15 +4,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, Crown, Star, Zap, CreditCard, ArrowLeft } from "lucide-react";
+import { Check, Crown, Star, Zap, CreditCard } from "lucide-react";
 
 interface PlansPageProps {
   user: any;
   setUser: (user: any) => void;
-  onBack?: () => void;
 }
 
-export function PlansPage({ user, setUser, onBack }: PlansPageProps) {
+export function PlansPage({ user, setUser }: PlansPageProps) {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -96,34 +95,15 @@ export function PlansPage({ user, setUser, onBack }: PlansPageProps) {
     }, 2000);
   };
 
-  const handleBack = () => {
-    if (onBack) {
-      onBack();
-    } else {
-      // Fallback: voltar para dashboard
-      window.location.href = '/dashboard';
-    }
-  };
-
   // Se já pagou, mostrar status
   if (user.payment_status === 'paid') {
     const userPlan = plans.find(p => p.id === user.selected_plan) || plans[1];
     
     return (
       <div className="max-w-4xl mx-auto">
-        {/* Header com botão voltar */}
-        <div className="flex items-center mb-8">
-          <Button 
-            variant="ghost" 
-            onClick={handleBack}
-            className="mr-4 hover:bg-white/50"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <div>
-            <h1 className="text-3xl font-bold text-gray-800 mb-2">Meu Plano</h1>
-            <p className="text-gray-600">Seu plano ativo e informações de pagamento</p>
-          </div>
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">Meu Plano</h1>
+          <p className="text-gray-600">Seu plano ativo e informações de pagamento</p>
         </div>
 
         <Card className="border-0 shadow-xl bg-white/90 backdrop-blur-sm mb-6">
@@ -236,21 +216,11 @@ export function PlansPage({ user, setUser, onBack }: PlansPageProps) {
   // Se ainda não pagou, mostrar planos
   return (
     <div className="max-w-6xl mx-auto">
-      {/* Header com botão voltar */}
-      <div className="flex items-center mb-8">
-        <Button 
-          variant="ghost" 
-          onClick={handleBack}
-          className="mr-4 hover:bg-white/50"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Button>
-        <div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
-            Escolha seu Plano
-          </h1>
-          <p className="text-gray-600">Selecione o plano ideal para receber sua dieta personalizada</p>
-        </div>
+      <div className="mb-8">
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
+          Escolha seu Plano
+        </h1>
+        <p className="text-gray-600">Selecione o plano ideal para receber sua dieta personalizada</p>
       </div>
 
       {/* Status do Construtor */}
