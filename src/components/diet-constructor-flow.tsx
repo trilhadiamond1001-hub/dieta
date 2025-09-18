@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PersonalInfoForm } from "@/components/personal-info-form";
 import { FoodSelection } from "@/components/food-selection";
 import { DietResult } from "@/components/diet-result";
+import { PlansPage } from "@/components/plans-page";
 import { UserData, SelectedFoods } from "@/types";
 
 interface DietConstructorFlowProps {
@@ -30,7 +31,7 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     { id: 'lunch', title: 'Almoço', icon: '🍽️' },
     { id: 'afternoon-snack', title: 'Lanche da Tarde', icon: '🥪' },
     { id: 'dinner', title: 'Janta', icon: '🍛' },
-    { id: 'result', title: 'Sua Dieta' }
+    { id: 'plans', title: 'Escolher Plano' }
   ];
 
   const handlePersonalInfoSubmit = (data: UserData) => {
@@ -57,8 +58,27 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     }
   };
 
+  const handleGoToPlans = () => {
+    // Salvar dados antes de ir para planos
+    const constructorData = {
+      userData,
+      selectedFoods,
+      completedAt: new Date().toISOString()
+    };
+    
+    localStorage.setItem('dietQuestionnaire', JSON.stringify(constructorData));
+    
+    // Ir para a página de planos (step 6)
+    setCurrentStep(6);
+  };
+
+  const handlePlansBack = () => {
+    // Voltar para a última etapa de seleção de alimentos (Janta - step 5)
+    setCurrentStep(5);
+  };
+
   const handleGeneratePlan = () => {
-    // Salvar dados e redirecionar para planos
+    // Salvar dados e finalizar
     const constructorData = {
       userData,
       selectedFoods,
@@ -107,11 +127,11 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     const mealTypes = ['breakfast', 'morningSnack', 'lunch', 'afternoonSnack', 'dinner'];
     const mealType = mealTypes[currentStep - 1] as keyof SelectedFoods;
 
-    // Se é a última etapa de seleção de alimentos (step 5), redirecionar direto para planos
+    // Se é a última etapa de seleção de alimentos (step 5), ir para planos
     const handleFinalNext = () => {
       if (currentStep === 5) {
-        // Última etapa de seleção - ir direto para planos
-        handleGeneratePlan();
+        // Última etapa de seleção - ir para planos
+        handleGoToPlans();
       } else {
         handleNext();
       }
@@ -133,16 +153,18 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     );
   }
 
-  // Etapa 6: Resultado (não deve chegar aqui mais, mas mantendo como fallback)
-  if (currentStep === 6 && userData) {
+  // Etapa 6: Página de Planos
+  if (currentStep === 6) {
     return (
-      <DietResult
-        userData={userData}
-        selectedFoods={selectedFoods}
-        onBack={handleBack}
-        onRestart={handleRestart}
-        onGeneratePlan={handleGeneratePlan}
-      />
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
+        <div className="container mx-auto px-4 py-8">
+          <PlansPage 
+            user={user} 
+            setUser={setUser}
+            onGoBack={handlePlansBack}
+          />
+        </div>
+      </div>
     );
   }
 

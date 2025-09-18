@@ -9,9 +9,10 @@ import { Check, Crown, Star, Zap, CreditCard, ArrowLeft } from "lucide-react";
 interface PlansPageProps {
   user: any;
   setUser: (user: any) => void;
+  onGoBack?: () => void;
 }
 
-export function PlansPage({ user, setUser }: PlansPageProps) {
+export function PlansPage({ user, setUser, onGoBack }: PlansPageProps) {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -96,8 +97,13 @@ export function PlansPage({ user, setUser }: PlansPageProps) {
   };
 
   const handleGoBack = () => {
-    // Voltar para o dashboard
-    window.location.href = '/dashboard';
+    if (onGoBack) {
+      // Se tem função de voltar personalizada (vindo do construtor), usar ela
+      onGoBack();
+    } else {
+      // Senão, voltar para o dashboard
+      window.location.href = '/dashboard';
+    }
   };
 
   // Se já pagou, mostrar status
@@ -241,7 +247,7 @@ export function PlansPage({ user, setUser }: PlansPageProps) {
           className="hover:bg-white/50"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Voltar ao Dashboard
+          {onGoBack ? 'Voltar à Seleção de Alimentos' : 'Voltar ao Dashboard'}
         </Button>
       </div>
 
