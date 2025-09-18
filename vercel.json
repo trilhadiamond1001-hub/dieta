@@ -1,7 +1,7 @@
 {
   "version": 2,
   "buildCommand": "npm run build",
-  "installCommand": "npm ci --force",
+  "installCommand": "npm install --legacy-peer-deps",
   "framework": "nextjs",
   "functions": {
     "app/api/**/*.ts": {
@@ -14,6 +14,5 @@
       "SKIP_ENV_VALIDATION": "1",
       "NEXT_TELEMETRY_DISABLED": "1"
     }
-  },
-  "regions": ["iad1"]
+  }
 }

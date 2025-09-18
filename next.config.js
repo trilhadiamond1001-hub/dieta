@@ -3,10 +3,6 @@ const nextConfig = {
   // Desabilitar telemetria
   telemetry: false,
   
-  // Configuração para funcionar no ambiente Vercel
-  assetPrefix: "",
-  basePath: "",
-  
   // Configurações para melhor compatibilidade de deploy
   eslint: {
     ignoreDuringBuilds: true,
@@ -18,18 +14,11 @@ const nextConfig = {
     unoptimized: true,
   },
   
-  // Otimizações de build
+  // Otimizações básicas
   swcMinify: true,
-  compress: true,
   
-  // Configurações experimentais
-  experimental: {
-    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs", "jsonwebtoken"],
-    optimizePackageImports: ["lucide-react"],
-  },
-  
-  // Webpack config para resolver problemas
-  webpack: (config, { isServer, dev }) => {
+  // Webpack config básico
+  webpack: (config, { isServer }) => {
     if (!isServer) {
       config.resolve.fallback = {
         fs: false,
@@ -38,44 +27,7 @@ const nextConfig = {
         crypto: false,
       };
     }
-    
-    // Otimizações para produção
-    if (!dev) {
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            vendor: {
-              test: /[\\/]node_modules[\\/]/,
-              name: 'vendors',
-              chunks: 'all',
-            },
-          },
-        },
-      };
-    }
-    
     return config;
-  },
-  
-  // Headers de segurança
-  async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-        ],
-      },
-    ];
   },
 };
 
