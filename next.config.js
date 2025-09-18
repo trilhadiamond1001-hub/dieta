@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Desabilitar telemetria
-  telemetry: false,
-  
   // Configurações para melhor compatibilidade de deploy
   eslint: {
     ignoreDuringBuilds: true,
@@ -17,6 +14,11 @@ const nextConfig = {
   // Otimizações básicas
   swcMinify: true,
   
+  // Configurações experimentais
+  experimental: {
+    serverComponentsExternalPackages: [],
+  },
+  
   // Webpack config básico
   webpack: (config, { isServer }) => {
     if (!isServer) {
@@ -28,6 +30,25 @@ const nextConfig = {
       };
     }
     return config;
+  },
+  
+  // Headers de segurança
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'DENY',
+          },
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
+          },
+        ],
+      },
+    ];
   },
 };
 
