@@ -3,6 +3,7 @@ node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
 # Local env files
 .env.local
@@ -44,10 +45,20 @@ coverage/
 *.tmp
 *.temp
 
-# Lock files (keep only one)
-pnpm-lock.yaml
-yarn.lock
-
 # Git
 .git/
 .gitignore
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+
+# Config files
+.eslintrc*
+.prettierrc*
+.editorconfig
+
+# Package managers
+yarn.lock
+pnpm-lock.yaml
