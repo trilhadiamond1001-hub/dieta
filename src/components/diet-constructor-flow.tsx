@@ -107,6 +107,16 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     const mealTypes = ['breakfast', 'morningSnack', 'lunch', 'afternoonSnack', 'dinner'];
     const mealType = mealTypes[currentStep - 1] as keyof SelectedFoods;
 
+    // Se é a última etapa de seleção de alimentos (step 5), redirecionar direto para planos
+    const handleFinalNext = () => {
+      if (currentStep === 5) {
+        // Última etapa de seleção - ir direto para planos
+        handleGeneratePlan();
+      } else {
+        handleNext();
+      }
+    };
+
     return (
       <FoodSelection
         mealType={mealType}
@@ -114,7 +124,7 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
         icon={stepData.icon || '🍽️'}
         selectedFoods={selectedFoods[mealType]}
         onFoodSelection={(foods) => handleFoodSelection(mealType, foods)}
-        onNext={currentStep === 5 ? () => setCurrentStep(6) : handleNext}
+        onNext={handleFinalNext}
         onBack={handleBack}
         currentStep={currentStep}
         totalSteps={steps.length}
@@ -123,7 +133,7 @@ export function DietConstructorFlow({ user, setUser, onComplete }: DietConstruct
     );
   }
 
-  // Etapa 6: Resultado
+  // Etapa 6: Resultado (não deve chegar aqui mais, mas mantendo como fallback)
   if (currentStep === 6 && userData) {
     return (
       <DietResult

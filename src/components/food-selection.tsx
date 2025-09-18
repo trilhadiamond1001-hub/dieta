@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SelectedFoods } from "@/types";
 
@@ -138,6 +138,7 @@ export function FoodSelection({
   };
 
   const canProceed = selectedFoods.length >= 3;
+  const isLastStep = currentStep === totalSteps - 1;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
@@ -250,8 +251,17 @@ export function FoodSelection({
                   : "bg-gray-300 text-gray-500 cursor-not-allowed"
               )}
             >
-              {currentStep === totalSteps - 1 ? "Gerar Dieta" : "Próximo"}
-              <ArrowRight className="h-4 w-4 ml-2" />
+              {isLastStep ? (
+                <>
+                  <CreditCard className="h-4 w-4 mr-2" />
+                  Escolher Plano
+                </>
+              ) : (
+                <>
+                  Próximo
+                  <ArrowRight className="h-4 w-4 ml-2" />
+                </>
+              )}
             </Button>
           </div>
         </div>
