@@ -4,14 +4,15 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Check, Crown, Star, Zap, CreditCard } from "lucide-react";
+import { Check, Crown, Star, Zap, CreditCard, ArrowLeft } from "lucide-react";
 
 interface PlansPageProps {
   user: any;
   setUser: (user: any) => void;
+  onBack?: () => void;
 }
 
-export function PlansPage({ user, setUser }: PlansPageProps) {
+export function PlansPage({ user, setUser, onBack }: PlansPageProps) {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -95,12 +96,33 @@ export function PlansPage({ user, setUser }: PlansPageProps) {
     }, 2000);
   };
 
+  const handleGoBack = () => {
+    if (onBack) {
+      onBack();
+    } else {
+      // Fallback: voltar para dashboard
+      window.location.href = '/dashboard';
+    }
+  };
+
   // Se já pagou, mostrar status
   if (user.payment_status === 'paid') {
     const userPlan = plans.find(p => p.id === user.selected_plan) || plans[1];
     
     return (
       <div className="max-w-4xl mx-auto">
+        {/* Botão Voltar */}
+        <div className="mb-6">
+          <Button 
+            variant="ghost" 
+            onClick={handleGoBack}
+            className="hover:bg-white/50"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Voltar
+          </Button>
+        </div>
+
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Meu Plano</h1>
           <p className="text-gray-600">Seu plano ativo e informações de pagamento</p>
@@ -216,6 +238,18 @@ export function PlansPage({ user, setUser }: PlansPageProps) {
   // Se ainda não pagou, mostrar planos
   return (
     <div className="max-w-6xl mx-auto">
+      {/* Botão Voltar */}
+      <div className="mb-6">
+        <Button 
+          variant="ghost" 
+          onClick={handleGoBack}
+          className="hover:bg-white/50"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Voltar
+        </Button>
+      </div>
+
       <div className="mb-8">
         <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
           Escolha seu Plano
