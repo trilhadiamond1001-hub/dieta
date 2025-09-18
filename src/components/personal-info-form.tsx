@@ -28,12 +28,35 @@ export function PersonalInfoForm({ onSubmit, onBack }: PersonalInfoFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.weight || !formData.height || !formData.age || !formData.goal || !formData.activityLevel || !formData.gender) {
-      alert("Por favor, preencha todos os campos obrigatórios");
+    console.log("Form data:", formData);
+    
+    // Validação mais específica
+    if (!formData.weight) {
+      alert("Por favor, preencha o peso");
+      return;
+    }
+    if (!formData.height) {
+      alert("Por favor, preencha a altura");
+      return;
+    }
+    if (!formData.age) {
+      alert("Por favor, preencha a idade");
+      return;
+    }
+    if (!formData.goal) {
+      alert("Por favor, selecione seu objetivo");
+      return;
+    }
+    if (!formData.activityLevel) {
+      alert("Por favor, selecione seu nível de atividade");
+      return;
+    }
+    if (!formData.gender) {
+      alert("Por favor, selecione seu sexo");
       return;
     }
 
-    onSubmit({
+    const userData: UserData = {
       weight: Number(formData.weight),
       height: Number(formData.height),
       age: Number(formData.age),
@@ -41,7 +64,10 @@ export function PersonalInfoForm({ onSubmit, onBack }: PersonalInfoFormProps) {
       activityLevel: formData.activityLevel,
       mealTimes: formData.mealTimes || "06:30, 09:30, 13:00, 16:00, 20:00",
       gender: formData.gender
-    });
+    };
+
+    console.log("Submitting user data:", userData);
+    onSubmit(userData);
   };
 
   return (

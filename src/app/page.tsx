@@ -49,11 +49,14 @@ export default function Home() {
   ];
 
   const handleUserDataSubmit = (data: UserData) => {
+    console.log("Received user data:", data);
     setUserData(data);
-    setCurrentStep(1);
+    console.log("Setting current step to 2");
+    setCurrentStep(2); // Vai direto para o primeiro passo de seleção de alimentos
   };
 
   const handleFoodSelection = (mealType: keyof SelectedFoods, foods: string[]) => {
+    console.log(`Selecting foods for ${mealType}:`, foods);
     setSelectedFoods(prev => ({
       ...prev,
       [mealType]: foods
@@ -61,16 +64,20 @@ export default function Home() {
   };
 
   const nextStep = () => {
-    if (currentStep < steps.length - 1) {
+    console.log("Next step from:", currentStep);
+    if (currentStep < steps.length) {
       setCurrentStep(currentStep + 1);
     }
   };
 
   const prevStep = () => {
+    console.log("Previous step from:", currentStep);
     if (currentStep > 0) {
       setCurrentStep(currentStep - 1);
     }
   };
+
+  console.log("Current step:", currentStep);
 
   if (currentStep === 0) {
     return (
@@ -202,7 +209,7 @@ export default function Home() {
         onBack={prevStep}
         currentStep={currentStep}
         totalSteps={steps.length}
-        stepTitle={steps[currentStep]}
+        stepTitle={steps[currentStep - 1]}
       />
     );
   }
