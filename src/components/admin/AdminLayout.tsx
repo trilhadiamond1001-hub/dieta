@@ -52,7 +52,9 @@ export function AdminLayout({ children, currentPage, onNavigate }: AdminLayoutPr
   ];
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('user');
+    }
     router.push('/');
   };
 
