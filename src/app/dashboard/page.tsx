@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Menu, X, User, Utensils, LogOut, Home, Settings, CreditCard, HelpCircle, FileText } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Menu, X, User, Utensils, LogOut, Home, Settings, CreditCard, HelpCircle, FileText, MessageCircle } from "lucide-react";
 import { DietBuilderPage } from "@/components/diet-builder-page";
 import { MyDietPage } from "@/components/my-diet-page";
 import { PlansPage } from "@/components/plans-page";
@@ -59,12 +60,34 @@ export default function Dashboard() {
   };
 
   const menuItems = [
-    { id: 'home', label: 'Início', icon: <Home className="h-5 w-5" /> },
-    { id: 'diet-builder', label: 'Construtor de Dieta', icon: <FileText className="h-5 w-5" /> },
-    { id: 'my-diet', label: 'Minha Dieta', icon: <Utensils className="h-5 w-5" /> },
-    { id: 'plans', label: 'Planos', icon: <CreditCard className="h-5 w-5" /> },
-    { id: 'support', label: 'Suporte', icon: <HelpCircle className="h-5 w-5" /> },
-    { id: 'profile', label: 'Perfil', icon: <Settings className="h-5 w-5" /> }
+    { 
+      id: 'diet-builder', 
+      label: 'Construtor de Dieta', 
+      description: 'Configure sua dieta',
+      icon: <FileText className="h-5 w-5" />,
+      hasIndicator: false
+    },
+    { 
+      id: 'my-diet', 
+      label: 'Minha Dieta', 
+      description: 'Visualize sua dieta',
+      icon: <Utensils className="h-5 w-5" />,
+      hasIndicator: user?.diet_status === 'active'
+    },
+    { 
+      id: 'plans', 
+      label: 'Planos', 
+      description: 'Escolha seu plano',
+      icon: <CreditCard className="h-5 w-5" />,
+      hasIndicator: false
+    },
+    { 
+      id: 'profile', 
+      label: 'Configurações', 
+      description: 'Gestão do perfil',
+      icon: <Settings className="h-5 w-5" />,
+      hasIndicator: false
+    }
   ];
 
   const getStatusMessage = () => {
@@ -94,6 +117,37 @@ export default function Dashboard() {
         return 'bg-green-100 text-green-800';
       default:
         return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getStatusBadge = () => {
+    if (!user) return null;
+    
+    switch (user.diet_status) {
+      case 'active':
+        return (
+          <Badge className="bg-green-500 text-white px-3 py-1 text-xs">
+            ✓ Dieta Liberada
+          </Badge>
+        );
+      case 'pending_admin':
+        return (
+          <Badge className="bg-blue-500 text-white px-3 py-1 text-xs">
+            ⏳ Em Preparação
+          </Badge>
+        );
+      case 'pending_payment':
+        return (
+          <Badge className="bg-amber-500 text-white px-3 py-1 text-xs">
+            💳 Pagamento Pendente
+          </Badge>
+        );
+      default:
+        return (
+          <Badge className="bg-gray-500 text-white px-3 py-1 text-xs">
+            📝 Preencher Dados
+          </Badge>
+        );
     }
   };
 
@@ -156,61 +210,92 @@ export default function Dashboard() {
       </header>
 
       {/* Sidebar */}
-      <div className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-xl transform transition-transform duration-300 ease-in-out ${
+      <div className={`fixed inset-y-0 left-0 z-50 w-80 bg-gradient-to-b from-purple-600 to-purple-800 shadow-xl transform transition-transform duration-300 ease-in-out ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
-        <div className="flex items-center justify-between p-4 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-800">Menu</h2>
+        {/* Header da Sidebar */}
+        <div className="flex items-center justify-between p-6 border-b border-purple-500/30">
+          <div className="flex items-center space-x-2">
+            <Utensils className="h-6 w-6 text-white" />
+            <h2 className="text-lg font-semibold text-white">Dieta Fácil</h2>
+          </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setSidebarOpen(false)}
-            className="hover:bg-gray-100"
+            className="hover:bg-purple-500/30 text-white"
           >
             <X className="h-5 w-5" />
           </Button>
         </div>
 
         {/* User Info */}
-        <div className="p-4 border-b border-gray-200">
-          <div className="flex items-center space-x-3">
-            <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-2 rounded-full">
-              <User className="h-5 w-5 text-white" />
-            </div>
-            <div>
-              <p className="font-medium text-gray-800">{user.name}</p>
-              <p className="text-sm text-gray-500">{user.email}</p>
-            </div>
+        <div className="p-6 text-center border-b border-purple-500/30">
+          <div className="bg-purple-500 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            <User className="h-8 w-8 text-white" />
           </div>
-          <div className={`mt-2 px-2 py-1 rounded text-xs font-medium ${getStatusColor()}`}>
-            {getStatusMessage()}
-          </div>
+          <h3 className="text-white font-semibold text-lg mb-1">
+            Olá, {user.name}!
+          </h3>
+          <p className="text-purple-200 text-sm mb-3">{user.email}</p>
+          {getStatusBadge()}
         </div>
 
         {/* Menu Items */}
-        <nav className="p-4">
+        <nav className="p-4 flex-1">
           <ul className="space-y-2">
             {menuItems.map((item) => (
               <li key={item.id}>
                 <Button
-                  variant={currentPage === item.id ? "default" : "ghost"}
-                  className={`w-full justify-start ${
+                  variant="ghost"
+                  className={`w-full justify-start p-4 h-auto text-left hover:bg-purple-500/30 ${
                     currentPage === item.id 
-                      ? 'bg-gradient-to-r from-green-500 to-emerald-600  text-white' 
-                      : 'hover:bg-green-50'
+                      ? 'bg-purple-500/40 text-white' 
+                      : 'text-purple-100 hover:text-white'
                   }`}
                   onClick={() => {
                     setCurrentPage(item.id);
                     setSidebarOpen(false);
                   }}
                 >
-                  {item.icon}
-                  <span className="ml-2">{item.label}</span>
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex items-center space-x-3">
+                      {item.icon}
+                      <div>
+                        <div className="font-medium">{item.label}</div>
+                        <div className="text-xs opacity-75">{item.description}</div>
+                      </div>
+                    </div>
+                    {item.hasIndicator && (
+                      <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+                    )}
+                  </div>
                 </Button>
               </li>
             ))}
           </ul>
         </nav>
+
+        {/* Footer Buttons */}
+        <div className="p-4 space-y-2">
+          <Button
+            variant="ghost"
+            className="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-3"
+          >
+            <MessageCircle className="h-4 w-4 mr-2" />
+            Suporte WhatsApp
+            <span className="ml-auto text-xs">Suporte disponível</span>
+          </Button>
+          
+          <Button
+            variant="ghost"
+            onClick={handleLogout}
+            className="w-full text-purple-200 hover:text-white hover:bg-purple-500/30 py-3"
+          >
+            <LogOut className="h-4 w-4 mr-2" />
+            Sair
+          </Button>
+        </div>
       </div>
 
       {/* Overlay */}
@@ -336,7 +421,7 @@ export default function Dashboard() {
         
         {currentPage === 'profile' && (
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-3xl font-bold text-gray-800 mb-4">Perfil</h1>
+            <h1 className="text-3xl font-bold text-gray-800 mb-4">Configurações</h1>
             <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
               <CardContent className="p-8 text-center">
                 <p className="text-gray-600">Em breve: Configurações de perfil e preferências.</p>
