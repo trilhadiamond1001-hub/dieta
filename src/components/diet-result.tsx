@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Download, Share2, Clock, Target, Activity, User } from "lucide-react";
+import { ArrowLeft, Download, Share2, Clock, Target, Activity, User, CreditCard } from "lucide-react";
 import { UserData, SelectedFoods } from "@/types";
 
 interface DietResultProps {
@@ -12,9 +12,10 @@ interface DietResultProps {
   selectedFoods: SelectedFoods;
   onBack: () => void;
   onRestart: () => void;
+  onGeneratePlan?: () => void;
 }
 
-export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietResultProps) {
+export function DietResult({ userData, selectedFoods, onBack, onRestart, onGeneratePlan }: DietResultProps) {
   // Cálculo básico de calorias baseado na fórmula de Harris-Benedict
   const calculateCalories = () => {
     let bmr;
@@ -165,7 +166,9 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
     'banana-afternoon': 'Banana',
     'mamao-afternoon': 'Mamão',
     'cafe-leite-afternoon': 'Café + Leite Desnatado',
-    'cafe-afternoon': 'Café',
+    'cafe-afternoon': '
+
+',
     'iogurte-afternoon': 'Iogurte',
     
     // Dinner items
@@ -303,12 +306,23 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
             >
               Criar Nova Dieta
             </Button>
-            <Button 
-              className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
-            >
-              <Download className="h-4 w-4 mr-2" />
-              Baixar Dieta Completa
-            </Button>
+            
+            {onGeneratePlan ? (
+              <Button 
+                onClick={onGeneratePlan}
+                className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
+              >
+                <CreditCard className="h-4 w-4 mr-2" />
+                Escolher Plano e Pagar
+              </Button>
+            ) : (
+              <Button 
+                className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Baixar Dieta Completa
+              </Button>
+            )}
           </div>
 
           {/* Footer Note */}
@@ -319,7 +333,10 @@ export function DietResult({ userData, selectedFoods, onBack, onRestart }: DietR
               </p>
               <p className="text-amber-700 text-sm">
                 Esta dieta foi gerada automaticamente baseada nas suas preferências. 
-                Consulte sempre um nutricionista para um acompanhamento profissional personalizado.
+                {onGeneratePlan 
+                  ? ' Escolha um plano para receber acompanhamento profissional personalizado.'
+                  : ' Consulte sempre um nutricionista para um acompanhamento profissional personalizado.'
+                }
               </p>
             </CardContent>
           </Card>

@@ -7,11 +7,13 @@ import { Menu, X, User, Utensils, LogOut, Home, Settings, CreditCard, HelpCircle
 import { DietBuilderPage } from "@/components/diet-builder-page";
 import { MyDietPage } from "@/components/my-diet-page";
 import { PlansPage } from "@/components/plans-page";
+import { DietConstructorFlow } from "@/components/diet-constructor-flow";
 
 export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState('home');
   const [user, setUser] = useState<any>(null);
+  const [showConstructorFlow, setShowConstructorFlow] = useState(false);
 
   useEffect(() => {
     // Verificar se usuário está logado
@@ -21,6 +23,13 @@ export default function Dashboard() {
       // Verificar se token é válido (simulação)
       if (parsedUser.token && parsedUser.isLoggedIn) {
         setUser(parsedUser);
+        
+        // Verificar se é primeira vez (não preencheu construtor)
+        const hasFilledConstructor = localStorage.getItem('dietQuestionnaire');
+        if (!hasFilledConstructor && parsedUser.diet_status === 'pending_payment') {
+          // Primeira vez - mostrar fluxo de construção
+          setShowConstructorFlow(true);
+        }
       } else {
         // Token inválido, redirecionar para login
         localStorage.removeItem('user');
@@ -34,6 +43,11 @@ export default function Dashboard() {
   const handleLogout = () => {
     localStorage.removeItem('user');
     window.location.href = '/';
+  };
+
+  const handleConstructorComplete = () => {
+    setShowConstructorFlow(false);
+    setCurrentPage('plans');
   };
 
   const menuItems = [
@@ -80,6 +94,17 @@ export default function Dashboard() {
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
       </div>
+    );
+  }
+
+  // Se deve mostrar o fluxo de construção, mostrar ele em tela cheia
+  if (showConstructorFlow) {
+    return (
+      <DietConstructorFlow 
+        user={user} 
+        setUser={setUser}
+        onComplete={handleConstructorComplete}
+      />
     );
   }
 
@@ -211,7 +236,7 @@ export default function Dashboard() {
                     Preencha suas preferências e objetivos para criar sua dieta personalizada.
                   </p>
                   <Button
-                    onClick={() => setCurrentPage('diet-builder')}
+                    onClick={() => setShowConstructorFlow(true)}
                     className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
                   >
                     Abrir Construtor
@@ -272,7 +297,17 @@ export default function Dashboard() {
           </div>
         )}
 
-        {currentPage === 'diet-builder' && <DietBuilderPage user={user} setUser={setUser} />}
+        {currentPage === 'diet-builder' && (
+          <div className="max-w-4xl mx-auto">
+            <Button
+              onClick={() => setShowConstructorFlow(true)}
+              className="mb-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white"
+            >
+              Iniciar Construtor de Dieta
+            </Button>
+            <DietBuilderPage user={user} setUser={setUser} />
+          </div>
+        )}
         {currentPage === 'my-diet' && <MyDietPage user={user} />}
         {currentPage === 'plans' && <PlansPage user={user} setUser={setUser} />}
         
