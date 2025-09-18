@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
   // Configurações experimentais estáveis
   experimental: {
     typedRoutes: false, // Desabilitado para evitar conflitos
-    serverComponentsExternalPackages: ["@supabase/supabase-js"],
+    serverComponentsExternalPackages: ["@prisma/client", "bcryptjs", "jsonwebtoken"],
   },
 
   // Configurações de webpack para resolver problemas comuns
@@ -86,18 +86,18 @@ const nextConfig: NextConfig = {
   // Configurações de compilação
   swcMinify: true,
 
-  // Configurações de ambiente otimizadas para Lasy
+  // Configurações de ambiente otimizadas para Vercel
   env: {
     // Variáveis customizadas
     CUSTOM_KEY: process.env.CUSTOM_KEY,
 
     // Fallbacks para variáveis comuns
-    OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
+    JWT_SECRET: process.env.JWT_SECRET || "",
     NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET || "",
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+    DATABASE_URL: process.env.DATABASE_URL || "",
   },
 
-  // Configurações específicas para preview da Lasy
+  // Configurações específicas para preview da Vercel
   ...(process.env.NODE_ENV === "development" && {
     // Configurações otimizadas para desenvolvimento
     reactStrictMode: false, // Para compatibilidade com preview
