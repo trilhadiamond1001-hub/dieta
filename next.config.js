@@ -7,13 +7,6 @@ const nextConfig = {
   swcMinify: true,
   compress: true,
 
-  // Configurações para evitar erros comuns de build
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },
