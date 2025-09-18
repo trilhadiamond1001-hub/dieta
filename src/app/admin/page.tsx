@@ -260,12 +260,12 @@ export default function AdminPage() {
         setDiets([...diets, newDiet]);
       }
       
-      // Atualizar status do usuário
+      // Atualizar status do usuário com tipagem correta
       const updatedUsers = users.map(user => 
         user.id === selectedUser.id 
           ? { 
               ...user, 
-              diet_status: dietForm.is_active ? 'active' : 'pending_admin' as const
+              diet_status: (dietForm.is_active ? 'active' : 'pending_admin') as 'pending_payment' | 'pending_admin' | 'active'
             }
           : user
       );
