@@ -5,9 +5,6 @@ import { useRouter } from "next/navigation";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { AdminUsers } from "@/components/admin/AdminUsers";
-import { AdminPlans } from "@/components/admin/AdminPlans";
-import { AdminSettings } from "@/components/admin/AdminSettings";
-import { AdminUserDetail } from "@/components/admin/AdminUserDetail";
 
 export default function AdminPanelPage() {
   const router = useRouter();
@@ -67,17 +64,20 @@ export default function AdminPanelPage() {
         return <AdminDashboard onNavigate={setCurrentPage} />;
       case 'users':
         return <AdminUsers onUserSelect={handleUserSelect} />;
-      case 'user-detail':
-        return selectedUserId ? (
-          <AdminUserDetail 
-            userId={selectedUserId} 
-            onBack={handleBackToUsers}
-          />
-        ) : null;
       case 'plans':
-        return <AdminPlans />;
+        return (
+          <div className="text-center py-8">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Gestão de Planos</h2>
+            <p className="text-gray-600">Funcionalidade em desenvolvimento</p>
+          </div>
+        );
       case 'settings':
-        return <AdminSettings />;
+        return (
+          <div className="text-center py-8">
+            <h2 className="text-2xl font-bold text-gray-800 mb-4">Configurações</h2>
+            <p className="text-gray-600">Funcionalidade em desenvolvimento</p>
+          </div>
+        );
       default:
         return <AdminDashboard onNavigate={setCurrentPage} />;
     }

@@ -50,17 +50,30 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
 
   const fetchMetrics = async () => {
     try {
-      const response = await fetch('/api/admin/metrics', {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('auth-token')}`
-        }
+      // Simular dados para demonstração
+      setMetrics({
+        totalUsers: 150,
+        activePlans: 89,
+        totalAdmins: 3,
+        pendingDiets: 12
       });
 
-      if (response.ok) {
-        const data = await response.json();
-        setMetrics(data.metrics);
-        setRecentUsers(data.recentUsers);
-      }
+      setRecentUsers([
+        {
+          id: '1',
+          name: 'João Silva',
+          email: 'joao@email.com',
+          createdAt: '2024-01-15',
+          role: 'USER'
+        },
+        {
+          id: '2',
+          name: 'Maria Santos',
+          email: 'maria@email.com',
+          createdAt: '2024-01-14',
+          role: 'USER'
+        }
+      ]);
     } catch (error) {
       console.error('Erro ao buscar métricas:', error);
     } finally {
