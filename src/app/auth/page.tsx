@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -23,17 +23,32 @@ export default function AuthPage() {
 
   const [isLoading, setIsLoading] = useState(false);
 
+  useEffect(() => {
+    // Se já estiver logado, redirecionar
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      window.location.href = '/dashboard';
+    }
+  }, []);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     // Simular login
     setTimeout(() => {
-      localStorage.setItem('user', JSON.stringify({
-        name: 'Usuário Teste',
+      const userData = {
+        id: '1',
+        name: 'João Silva',
         email: loginData.email,
-        isLoggedIn: true
-      }));
+        role: 'user',
+        payment_status: 'unpaid',
+        diet_status: 'pending_payment',
+        isLoggedIn: true,
+        token: 'mock-jwt-token-' + Date.now()
+      };
+
+      localStorage.setItem('user', JSON.stringify(userData));
       window.location.href = '/dashboard';
     }, 1500);
   };
@@ -50,11 +65,18 @@ export default function AuthPage() {
 
     // Simular registro
     setTimeout(() => {
-      localStorage.setItem('user', JSON.stringify({
+      const userData = {
+        id: Date.now().toString(),
         name: registerData.name,
         email: registerData.email,
-        isLoggedIn: true
-      }));
+        role: 'user',
+        payment_status: 'unpaid',
+        diet_status: 'pending_payment',
+        isLoggedIn: true,
+        token: 'mock-jwt-token-' + Date.now()
+      };
+
+      localStorage.setItem('user', JSON.stringify(userData));
       window.location.href = '/dashboard';
     }, 1500);
   };
@@ -72,7 +94,7 @@ export default function AuthPage() {
           <h1 className="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
             Dieta Fácil
           </h1>
-          <p className="text-gray-600 mt-2">Acesse sua conta para ver sua dieta</p>
+          <p className="text-gray-600 mt-2">Área do Cliente</p>
         </div>
 
         <Card className="border-0 shadow-xl bg-white/90 backdrop-blur-sm">
@@ -221,9 +243,13 @@ export default function AuthPage() {
         </Card>
 
         <div className="text-center mt-6">
-          <p className="text-gray-500 text-sm">
-            Ao continuar, você concorda com nossos termos de uso
-          </p>
+          <Button 
+            variant="ghost" 
+            onClick={() => window.location.href = '/'}
+            className="text-gray-500 hover:text-gray-700"
+          >
+            ← Voltar ao início
+          </Button>
         </div>
       </div>
     </div>

@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Menu, X, User, Utensils, LogOut, Home } from "lucide-react";
+import { Menu, X, User, Utensils, LogOut, Home, Settings, CreditCard, HelpCircle, FileText } from "lucide-react";
+import { DietBuilderPage } from "@/components/diet-builder-page";
 import { MyDietPage } from "@/components/my-diet-page";
+import { PlansPage } from "@/components/plans-page";
 
 export default function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -15,7 +17,15 @@ export default function Dashboard() {
     // Verificar se usuário está logado
     const userData = localStorage.getItem('user');
     if (userData) {
-      setUser(JSON.parse(userData));
+      const parsedUser = JSON.parse(userData);
+      // Verificar se token é válido (simulação)
+      if (parsedUser.token && parsedUser.isLoggedIn) {
+        setUser(parsedUser);
+      } else {
+        // Token inválido, redirecionar para login
+        localStorage.removeItem('user');
+        window.location.href = '/auth';
+      }
     } else {
       window.location.href = '/auth';
     }
@@ -28,8 +38,42 @@ export default function Dashboard() {
 
   const menuItems = [
     { id: 'home', label: 'Início', icon: <Home className="h-5 w-5" /> },
-    { id: 'my-diet', label: 'Minha Dieta', icon: <Utensils className="h-5 w-5" /> }
+    { id: 'diet-builder', label: 'Construtor de Dieta', icon: <FileText className="h-5 w-5" /> },
+    { id: 'my-diet', label: 'Minha Dieta', icon: <Utensils className="h-5 w-5" /> },
+    { id: 'plans', label: 'Planos', icon: <CreditCard className="h-5 w-5" /> },
+    { id: 'support', label: 'Suporte', icon: <HelpCircle className="h-5 w-5" /> },
+    { id: 'profile', label: 'Perfil', icon: <Settings className="h-5 w-5" /> }
   ];
+
+  const getStatusMessage = () => {
+    if (!user) return '';
+    
+    switch (user.diet_status) {
+      case 'pending_payment':
+        return 'Complete o pagamento para liberar sua dieta';
+      case 'pending_admin':
+        return 'Pagamento confirmado - Dieta sendo preparada';
+      case 'active':
+        return 'Dieta ativa e disponível';
+      default:
+        return 'Preencha o construtor de dieta';
+    }
+  };
+
+  const getStatusColor = () => {
+    if (!user) return 'bg-gray-100 text-gray-800';
+    
+    switch (user.diet_status) {
+      case 'pending_payment':
+        return 'bg-amber-100 text-amber-800';
+      case 'pending_admin':
+        return 'bg-blue-100 text-blue-800';
+      case 'active':
+        return 'bg-green-100 text-green-800';
+      default:
+        return 'bg-gray-100 text-gray-800';
+    }
+  };
 
   if (!user) {
     return (
@@ -59,6 +103,9 @@ export default function Dashboard() {
           </div>
           
           <div className="flex items-center space-x-2">
+            <div className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor()}`}>
+              {getStatusMessage()}
+            </div>
             <span className="text-gray-700 hidden md:block">Olá, {user.name}</span>
             <Button
               variant="ghost"
@@ -98,6 +145,9 @@ export default function Dashboard() {
               <p className="font-medium text-gray-800">{user.name}</p>
               <p className="text-sm text-gray-500">{user.email}</p>
             </div>
+          </div>
+          <div className={`mt-2 px-2 py-1 rounded text-xs font-medium ${getStatusColor()}`}>
+            {getStatusMessage()}
           </div>
         </div>
 
@@ -144,11 +194,31 @@ export default function Dashboard() {
                 Bem-vindo, {user.name}!
               </h1>
               <p className="text-gray-600">
-                Aqui você pode acessar sua dieta personalizada e acompanhar seu progresso.
+                Sua área exclusiva para criar e acompanhar sua dieta personalizada.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <FileText className="h-6 w-6 text-blue-600" />
+                    <span>Construtor de Dieta</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 mb-4">
+                    Preencha suas preferências e objetivos para criar sua dieta personalizada.
+                  </p>
+                  <Button
+                    onClick={() => setCurrentPage('diet-builder')}
+                    className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white"
+                  >
+                    Abrir Construtor
+                  </Button>
+                </CardContent>
+              </Card>
+
               <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
@@ -158,7 +228,10 @@ export default function Dashboard() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 mb-4">
-                    Acesse sua dieta personalizada baseada nas suas preferências alimentares.
+                    {user.diet_status === 'active' 
+                      ? 'Sua dieta personalizada está pronta!'
+                      : 'Acompanhe o status da sua dieta.'
+                    }
                   </p>
                   <Button
                     onClick={() => setCurrentPage('my-diet')}
@@ -172,16 +245,26 @@ export default function Dashboard() {
               <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
-                    <User className="h-6 w-6 text-blue-600" />
-                    <span>Meu Perfil</span>
+                    <CreditCard className="h-6 w-6 text-purple-600" />
+                    <span>Planos</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 mb-4">
-                    Gerencie suas informações pessoais e preferências.
+                    {user.payment_status === 'paid' 
+                      ? 'Seu plano está ativo.'
+                      : 'Escolha seu plano para liberar sua dieta.'
+                    }
                   </p>
-                  <Button variant="outline">
-                    Editar Perfil
+                  <Button
+                    onClick={() => setCurrentPage('plans')}
+                    variant={user.payment_status === 'paid' ? 'outline' : 'default'}
+                    className={user.payment_status === 'paid' 
+                      ? '' 
+                      : 'bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white'
+                    }
+                  >
+                    {user.payment_status === 'paid' ? 'Ver Plano' : 'Escolher Plano'}
                   </Button>
                 </CardContent>
               </Card>
@@ -189,7 +272,32 @@ export default function Dashboard() {
           </div>
         )}
 
-        {currentPage === 'my-diet' && <MyDietPage />}
+        {currentPage === 'diet-builder' && <DietBuilderPage user={user} setUser={setUser} />}
+        {currentPage === 'my-diet' && <MyDietPage user={user} />}
+        {currentPage === 'plans' && <PlansPage user={user} setUser={setUser} />}
+        
+        {/* Páginas placeholder */}
+        {currentPage === 'support' && (
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-3xl font-bold text-gray-800 mb-4">Suporte</h1>
+            <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+              <CardContent className="p-8 text-center">
+                <p className="text-gray-600">Em breve: Central de ajuda e suporte ao cliente.</p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+        
+        {currentPage === 'profile' && (
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-3xl font-bold text-gray-800 mb-4">Perfil</h1>
+            <Card className="border-0 shadow-lg bg-white/90 backdrop-blur-sm">
+              <CardContent className="p-8 text-center">
+                <p className="text-gray-600">Em breve: Configurações de perfil e preferências.</p>
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </main>
     </div>
   );
