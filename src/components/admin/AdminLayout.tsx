@@ -28,25 +28,25 @@ export function AdminLayout({ children, currentPage, onNavigate }: AdminLayoutPr
     { 
       id: 'dashboard', 
       label: 'Dashboard', 
-      icon: <LayoutDashboard className="h-5 w-5" />,
+      icon: LayoutDashboard,
       description: 'Visão geral'
     },
     { 
       id: 'users', 
       label: 'Usuários', 
-      icon: <Users className="h-5 w-5" />,
+      icon: Users,
       description: 'Gestão de usuários'
     },
     { 
       id: 'plans', 
       label: 'Planos', 
-      icon: <CreditCard className="h-5 w-5" />,
+      icon: CreditCard,
       description: 'Gestão de planos'
     },
     { 
       id: 'settings', 
       label: 'Configurações', 
-      icon: <Settings className="h-5 w-5" />,
+      icon: Settings,
       description: 'Configurações do sistema'
     }
   ];
@@ -117,30 +117,33 @@ export function AdminLayout({ children, currentPage, onNavigate }: AdminLayoutPr
         {/* Menu Items */}
         <nav className="p-4 flex-1">
           <ul className="space-y-2">
-            {menuItems.map((item) => (
-              <li key={item.id}>
-                <Button
-                  variant="ghost"
-                  className={`w-full justify-start p-4 h-auto text-left hover:bg-gray-100 ${
-                    currentPage === item.id 
-                      ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600' 
-                      : 'text-gray-700 hover:text-gray-900'
-                  }`}
-                  onClick={() => {
-                    onNavigate(item.id);
-                    setSidebarOpen(false);
-                  }}
-                >
-                  <div className="flex items-center space-x-3">
-                    {item.icon}
-                    <div>
-                      <div className="font-medium">{item.label}</div>
-                      <div className="text-xs opacity-75">{item.description}</div>
+            {menuItems.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <li key={item.id}>
+                  <Button
+                    variant="ghost"
+                    className={`w-full justify-start p-4 h-auto text-left hover:bg-gray-100 ${
+                      currentPage === item.id 
+                        ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600' 
+                        : 'text-gray-700 hover:text-gray-900'
+                    }`}
+                    onClick={() => {
+                      onNavigate(item.id);
+                      setSidebarOpen(false);
+                    }}
+                  >
+                    <div className="flex items-center space-x-3">
+                      <IconComponent className="h-5 w-5" />
+                      <div>
+                        <div className="font-medium">{item.label}</div>
+                        <div className="text-xs opacity-75">{item.description}</div>
+                      </div>
                     </div>
-                  </div>
-                </Button>
-              </li>
-            ))}
+                  </Button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
