@@ -25,6 +25,16 @@ export function PersonalInfoForm({ onSubmit, onBack }: PersonalInfoFormProps) {
     gender: ""
   });
 
+  const mealTimeOptions = [
+    { value: "05:30, 08:30, 12:00, 15:00, 19:00", label: "05:30, 08:30, 12:00, 15:00, 19:00" },
+    { value: "06:00, 09:00, 12:00, 15:00, 19:00", label: "06:00, 09:00, 12:00, 15:00, 19:00" },
+    { value: "06:30, 09:30, 13:00, 16:00, 20:00", label: "06:30, 09:30, 13:00, 16:00, 20:00" },
+    { value: "07:00, 10:00, 12:30, 15:30, 19:30", label: "07:00, 10:00, 12:30, 15:30, 19:30" },
+    { value: "07:30, 10:30, 12:00, 15:00, 19:00", label: "07:30, 10:30, 12:00, 15:00, 19:00" },
+    { value: "08:00, 11:00, 13:30, 16:30, 20:30", label: "08:00, 11:00, 13:30, 16:30, 20:30" },
+    { value: "09:00, 11:00, 13:00, 16:00, 21:00", label: "09:00, 11:00, 13:00, 16:00, 21:00" }
+  ];
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -196,15 +206,26 @@ export function PersonalInfoForm({ onSubmit, onBack }: PersonalInfoFormProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="mealTimes" className="text-gray-700 font-medium">Horários das Refeições (opcional)</Label>
-                    <Input
-                      id="mealTimes"
-                      placeholder="06:30, 09:30, 13:00, 16:00, 20:00"
-                      value={formData.mealTimes}
-                      onChange={(e) => setFormData(prev => ({ ...prev, mealTimes: e.target.value }))}
-                      className="border-gray-200 focus:border-green-500 focus:ring-green-500"
-                    />
-                    <p className="text-sm text-gray-500">Deixe em branco para usar horários padrão</p>
+                    <Label htmlFor="mealTimes" className="text-gray-700 font-medium">Horários para Refeição</Label>
+                    <Select 
+                      value={formData.mealTimes} 
+                      onValueChange={(value) => setFormData(prev => ({ ...prev, mealTimes: value }))}
+                    >
+                      <SelectTrigger 
+                        id="mealTimes"
+                        className="border-gray-200 focus:border-green-500 focus:ring-green-500"
+                      >
+                        <SelectValue placeholder="Selecione os horários das refeições" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {mealTimeOptions.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-sm text-gray-500">Escolha o horário que melhor se adapta à sua rotina</p>
                   </div>
                 </div>
 
